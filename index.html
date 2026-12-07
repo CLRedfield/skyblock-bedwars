@@ -760,6 +760,92 @@
     .arcane-cell { height: 34px; }
     #hudBottom { bottom: 4px; transform: translateX(-50%) scale(0.74); transform-origin: bottom center; }
   }
+/* V6: separate touch layout and an inspect-before-buy armory */
+#app { height:100dvh; }
+#shopModal { padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left)); }
+#shopModal .armory-vault-shell { max-height:100%; min-height:0; }
+#shopModal .armory-vault-main { min-height:0; max-height:calc(100dvh - 24px); overflow:auto; }
+#cabinetPaneLeft { min-width:0; min-height:0; }
+#shopGrid { grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:6px; align-content:start; }
+#shopGrid .stone-display-socket { height:auto; min-height:72px; padding:7px; gap:4px; }
+#shopGrid .socket-price-pill { position:static; transform:none; font-size:12px; }
+.shop-item-name { font-size:12px; line-height:1.3; font-weight:900; text-align:center; overflow-wrap:anywhere; }
+#shopGrid .socket-owned-tag { position:static; }
+#shopGrid .px-img { width:28px; height:28px; object-fit:contain; }
+#shopGrid .socket-price-pill .px-img { width:14px; height:14px; }
+.wood-scroll-deco { display:none; }
+.inspector-banner { height:auto; min-height:90px; max-height:none; flex-direction:column; align-items:stretch; overflow:visible; }
+#inspTitle, #inspDesc { height:auto!important; white-space:normal!important; overflow:visible!important; text-overflow:clip!important; line-height:1.5!important; }
+#inspTitle { font-size:15px!important; }
+#inspDesc { font-size:13px!important; }
+#shopPurchaseMeta { color:#a5f3fc; font-size:12px; line-height:1.4; }
+.shop-buy-row { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.shop-buy-row select { background:#151d2b;color:#fff;border:1px solid #a48957;padding:7px;font:inherit; }
+#btnForgeBuySelected { flex:1; min-height:44px; white-space:normal; }
+#btnForgeBuySelected:disabled { opacity:.5; cursor:not-allowed; }
+#tDrop { position:absolute; left: max(14px,env(safe-area-inset-left)); bottom:calc(var(--joy-size,112px) + 48px + env(safe-area-inset-bottom)); width:48px;height:40px;border-radius:9px; }
+#tPrecision { position:absolute; right:max(12px,env(safe-area-inset-right)); bottom:calc(var(--act-height,156px) + 18px + env(safe-area-inset-bottom)); min-height:40px;pointer-events:auto;touch-action:none; }
+#tPrecision.active-tab { outline:2px solid #a7f3d0; }
+#tMobileShop { display:none; }
+.touch-layout #tMobileShop { display:inline-flex; min-height:40px; }
+.touch-layout #minimapWrap,.touch-layout #slotActionHint,.touch-layout #baseActionBar,.touch-layout #btnOpenShop { display:none!important; }
+.touch-layout #hudPlayerPanel { left:max(5px,env(safe-area-inset-left));top:max(5px,env(safe-area-inset-top)); min-width:146px; padding:4px 6px;transform:none; }
+.touch-layout #hudChestSummary { padding:1px 4px; margin-top:3px; }
+.touch-layout #hudMatchPill { top:max(5px,env(safe-area-inset-top)); gap:4px;padding:3px 5px; transform:translateX(-50%); }
+.touch-layout #hudTopRight { right:max(5px,env(safe-area-inset-right));top:max(5px,env(safe-area-inset-top));gap:4px; }
+.touch-layout #hudBottom { bottom:max(4px,env(safe-area-inset-bottom)); padding:3px;gap:3px;transform:translateX(-50%); }
+.touch-layout .slot-socket { width:39px;height:43px; }
+.touch-layout .slot-socket img { width:23px;height:23px; }
+.touch-layout #eventFeed { top:105px;left:max(5px,env(safe-area-inset-left));max-width:155px; }
+.touch-layout .feed-item { font-size:10px;padding:2px 4px; }
+.touch-layout #touchControls { --joy-size:clamp(94px,27dvh,124px); --act-height:clamp(133px,43dvh,174px); }
+.touch-layout #joystickZone { left:max(10px,env(safe-area-inset-left)); bottom:calc(8px + env(safe-area-inset-bottom));width:var(--joy-size);height:var(--joy-size); }
+.touch-layout #tSneak { left:max(12px,env(safe-area-inset-left)); bottom:calc(var(--joy-size) + 9px + env(safe-area-inset-bottom)); font-size:10px;min-height:34px;padding:3px 7px; }
+.touch-layout #mobileActionCluster { right:max(8px,env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom));width:clamp(156px,25vw,196px);height:var(--act-height); }
+.touch-layout .mob-act-btn { width:clamp(42px,13dvh,54px);height:clamp(42px,13dvh,54px); }
+.touch-layout #tMelee { width:clamp(53px,16dvh,64px);height:clamp(53px,16dvh,64px);right:0;bottom:30%; }
+.touch-layout #tRanged { right:0;bottom:70%; }
+.touch-layout #tPlatform { right:36%;bottom:70%; }
+.touch-layout #tSolid { right:70%;bottom:70%; }
+.touch-layout #tJump { right:36%;bottom:12%; }
+.touch-layout #tItem { right:0;bottom:0; }
+.touch-layout #tDrop { width:44px;height:36px; }
+@media (pointer:coarse), (max-width:850px) {
+  #shopModal .armory-vault-shell { flex-direction:column; align-items:stretch; height:100%;padding:0; }
+  #shopModal .bookmark-rail { flex-direction:row;flex-wrap:nowrap;overflow-x:auto;flex-shrink:0;gap:3px;margin:0; }
+  #shopModal .bookmark-tab,#shopModal .bookmark-tab.active { width:auto;height:34px;min-width:max-content; margin:0;flex-direction:row;padding:3px 7px; }
+  #shopModal .armory-vault-main { display:flex;flex:1;flex-direction:column;overflow:hidden;gap:5px;padding:5px; }
+  #shopModal .mobile-shop-view-bar { display:flex;flex-shrink:0; }
+  #shopModal .mobile-shop-view-bar button { min-height:36px;padding:3px 8px; }
+  #cabinetPaneLeft { flex:1;display:flex;overflow:auto;padding:5px;gap:5px; }
+  #shopModal .mahogany-header-plaque { display:none; }
+  #shopModal .cabinet-body-wrap { min-height:0;overflow:auto;padding:5px; }
+  #shopGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #shopGrid .stone-display-socket { min-height:64px; }
+  #shopModal .ender-vault-cabinet { overflow:auto; min-height:0;flex:1; }
+}
+@media (orientation:landscape) and (max-height:540px) {
+  #shopModal .armory-vault-shell { flex-direction:column;align-items:stretch;height:100%;padding:0; }
+  #shopModal .bookmark-rail { flex-direction:row;flex-wrap:nowrap;overflow-x:auto;flex-shrink:0;margin:0;gap:3px; }
+  #shopModal .bookmark-tab,#shopModal .bookmark-tab.active { width:auto;min-width:max-content;height:32px;flex-direction:row;margin:0;padding:3px 7px; }
+  #shopModal .armory-vault-main { display:flex;flex:1;flex-direction:column;overflow:hidden;gap:4px;padding:5px; }
+  #shopModal .mobile-shop-view-bar { display:flex;flex-shrink:0; }
+  #shopModal .mobile-shop-view-bar button { min-height:32px;padding:3px 8px; }
+  #cabinetPaneLeft { flex:1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);overflow:hidden;padding:5px;gap:6px; }
+  #shopModal .mahogany-header-plaque { display:none; }
+  #shopModal .cabinet-body-wrap { min-height:0;overflow:auto;padding:4px; }
+  #shopGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #shopGrid .stone-display-socket { min-height:62px; }
+  #shopModal .inspector-banner { min-height:0;overflow:auto;justify-content:flex-start;padding:6px;gap:6px; }
+  #shopModal .ender-vault-cabinet { flex:1;min-height:0;overflow:auto; }
+  .touch-layout #enchantBadgesRow { display:none; }
+  .touch-layout #hudBottom .slot-num { font-size:8px; }
+}
+@media (orientation:portrait) and (max-width:600px) {
+  .touch-layout #hudMatchPill { top:105px; }
+  .touch-layout #hudBottom { bottom:calc(var(--joy-size,112px) + 15px + env(safe-area-inset-bottom)); }
+  .touch-layout #eventFeed { top:148px; }
+}
 </style>
 </head>
 <body>
@@ -1008,7 +1094,7 @@
       <span id="blueBedBadge" class="bed-tag bed-tag-blue">苍蓝床 ✔</span>
     </div>
 
-    <div id="hudTopRight">
+    <div id="hudTopRight"><button id="tMobileShop" class="px-btn px-btn-gold" type="button">商店</button>
       <div id="minimapWrap" class="px-slate">
         <canvas id="minimapCanvas" width="136" height="40"></canvas>
       </div>
@@ -1073,7 +1159,7 @@
       <div class="joy-base"></div>
       <div id="joyKnob"></div>
     </div>
-    <div id="mobileActionCluster">
+    <button id="tDrop" type="button" class="mob-act-btn">下穿</button><button id="tPrecision" type="button" class="px-btn">精确建造：关</button><div id="mobileActionCluster">
       <button id="tMelee" type="button" class="mob-act-btn">
         <span style="font-size:16px;">⚔</span>
         <span style="font-size:10px;">近战/拆</span>
@@ -1156,7 +1242,7 @@
               <div id="inspTitle" style="font-size:13px;font-weight:900;color:var(--gold-txt);height:18px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">选择上方石槽查看神兵详情或直接锻造</div>
               <div id="inspDesc" style="font-size:11px;color:#cbd5e1;margin-top:2px;height:28px;line-height:14px;overflow:hidden;">位于基地时自动合并使用随身与末影箱存款支付！</div>
             </div>
-            <button id="btnForgeBuySelected" type="button" class="px-btn px-btn-gold" style="padding:8px 14px;font-size:13px;flex-shrink:0;">锻造购买</button>
+            <div id="shopPurchaseMeta"></div><div class="shop-buy-row"><select id="shopQty" aria-label="购买组数"><option value="1">1 组</option><option value="5">5 组</option><option value="max">最多</option></select><button id="btnForgeBuySelected" type="button" class="px-btn px-btn-gold">购买</button></div>
           </div>
         </div>
 
@@ -1627,6 +1713,7 @@ const UIState = {
 };
 
 function gotoScreen(scr) {
+  clearTouchInput();
   UIState.screen = scr;
   document.getElementById('screenTitle').classList.toggle('hidden', scr !== 'title');
   document.getElementById('lobbyOverlay').classList.toggle('hidden', scr !== 'hub');
@@ -1740,7 +1827,7 @@ function renderSanctuaryRoom(ts) {
 
 // 1:1 Exquisite Blacksmith Display Cabinet + 4x2 Ender Vault Renderer!
 function syncMobileShopSubView() {
-  const isNarrow = window.innerWidth <= 850;
+  const isNarrow = isMobileHudActive() || window.innerHeight <= 540;
   const leftP = document.getElementById('cabinetPaneLeft');
   const rightP = document.getElementById('vaultPaneRight');
   if (!isNarrow) {
@@ -1773,6 +1860,7 @@ function getItemDynamicPriceAndTag(me, it) {
   if (it.id === 'armor1' && me.armorTier >= 1) return { cost: it.cost, tag: '已拥有' };
   if (it.id === 'armor2' && me.armorTier >= 2) return { cost: it.cost, tag: '已拥有' };
   if (it.id === 'armor3' && me.armorTier >= 3) return { cost: it.cost, tag: '已拥有' };
+  if (/^tool[123]$/.test(it.id) && me.toolTier >= Number(it.id.slice(-1))) return { cost: it.cost, tag: '已拥有' };
   return { cost: it.cost, tag: '' };
 }
 
@@ -1793,8 +1881,9 @@ function refreshUnifiedArmoryVault() {
 
   // Render Fixed 12-Socket Chiseled Stone Display Grid (Just like Sheet 2!)
   const grid = document.getElementById('shopGrid');
+  const shopScroll = grid.parentElement.scrollTop;
   grid.innerHTML = '';
-  const totalSlots = 12;
+  const totalSlots = items.length;
   for (let idx = 0; idx < totalSlots; idx++) {
     const it = items[idx];
     if (!it) {
@@ -1810,33 +1899,23 @@ function refreshUnifiedArmoryVault() {
     btn.className = 'stone-display-socket' + (UIState.selectedShopItemId === it.id ? ' active-sel' : '');
     btn.innerHTML = `
       ${tag ? `<span class="socket-owned-tag">${tag}</span>` : ''}
-      <img class="px-img" width="40" height="40" src="${PixelAtlas.url(icoKey)}" alt="${it.name}">
+      <img class="px-img" width="40" height="40" src="${PixelAtlas.url(icoKey)}" alt=""><span class="shop-item-name">${it.name}</span>
       <div class="socket-price-pill">
         <img class="px-img" width="13" height="13" src="${PixelAtlas.url(it.cur)}" alt="">
         <span>${tag === 'MAX' ? '满' : cost}</span>
       </div>
     `;
-    btn.addEventListener('mouseenter', () => {
-      if (UIState.selectedShopItemId === it.id) return;
+    btn.addEventListener('click', () => {
       UIState.selectedShopItemId = it.id;
-      grid.querySelectorAll('.stone-display-socket.active-sel').forEach((el) => el.classList.remove('active-sel'));
+      document.getElementById('shopQty').value = '1';
+      grid.querySelectorAll('.stone-display-socket').forEach(el => el.classList.remove('active-sel'));
       btn.classList.add('active-sel');
       updateInspectorStrip(me, it);
-    });
-    btn.addEventListener('click', () => {
-      const alreadySel = UIState.selectedShopItemId === it.id;
-      UIState.selectedShopItemId = it.id;
-      updateInspectorStrip(me, it);
-      // On Desktop: single click buys right away; On Mobile: tap once selects to inspect, tap again or tap Forge button buys!
-      if (!isMobileHudActive() || alreadySel) {
-        triggerPurchase(me, it.id);
-      } else {
-        refreshUnifiedArmoryVault();
-      }
     });
     grid.appendChild(btn);
   }
 
+  grid.parentElement.scrollTop = shopScroll;
   const curSel = items.find((x) => x.id === UIState.selectedShopItemId) || items[0];
   if (curSel) updateInspectorStrip(me, curSel);
 
@@ -1875,16 +1954,49 @@ function refreshUnifiedArmoryVault() {
   }
 }
 
-function updateInspectorStrip(me, it) {
-  const { cost, tag } = getItemDynamicPriceAndTag(me, it);
-  const cNames = { iron: '铁锭', gold: '金锭', diamond: '蓝钻', emerald: '绿宝石' };
-  document.getElementById('inspTitle').textContent = `${it.name}  [${tag === 'MAX' ? '已满级' : cost + ' ' + cNames[it.cur]}]`;
-  document.getElementById('inspDesc').textContent = it.desc;
+const SHOP_CURRENCY_NAMES = { iron:'铁锭', gold:'金锭', diamond:'钻石', emerald:'绿宝石' };
+const SHOP_PACK = { platform:24,wool:16,planks:12,endstone:12,obsidian:4,gapple:1,spd_pot:1,tnt:1,pearl:1,balloon:1 };
+function purchaseCount(me,it,raw) {
+  if (!SHOP_PACK[it.id]) return 1;
+  const {cost}=getItemDynamicPriceAndTag(me,it);
+  return raw === 'max' ? Math.max(0,Math.min(50,Math.floor(getAvailableCurrency(me,it.cur)/Math.max(1,cost)))) : (String(raw)==='5'?5:1);
 }
-
-function triggerPurchase(me, itemId) {
-  if (Game.mode === 'lan' && !Net.isHost) Net.send({ t: 'in', d: { ...getHuman1Input(me), buyId: itemId } });
-  else buyItem(me, itemId);
+function shopUnavailable(me,it) {
+  return ['MAX','已激活','装备中','已拥有'].includes(getItemDynamicPriceAndTag(me,it).tag);
+}
+function updateInspectorStrip(me,it) {
+  const {cost,tag}=getItemDynamicPriceAndTag(me,it);
+  const qty=document.getElementById('shopQty'), buy=document.getElementById('btnForgeBuySelected');
+  qty.hidden=!SHOP_PACK[it.id];
+  if(qty.hidden) qty.value='1';
+  const n=purchaseCount(me,it,qty.value), total=n*cost, currency=SHOP_CURRENCY_NAMES[it.cur];
+  const owned=shopUnavailable(me,it), near=isNearOwnBase(me)||Game.mode==='tutorial';
+  const mkey=it.id.slice(2).replace('great','greatsword').replace('rod','kb_rod');
+  const rkey={r_boom:'boomerang',r_bow:'shortbow',r_frost:'frost_staff',r_xbow:'crossbow',r_fire:'fire_staff',r_thunder:'thunder'}[it.id];
+  const m=it.id.startsWith('m_')?MELEE_WEAPONS[mkey]:null, rw=RANGED_WEAPONS[rkey];
+  const stats=m?'｜伤害 '+m.dmg+' · 间隔 '+m.cd+'秒 · 射程 '+m.reach+' · 击退 '+m.kb:rw?'｜射击间隔 '+rw.cd+'秒 · '+(rw.freeAmmo?'无限弹药':'消耗弹药'):'';
+  document.getElementById('inspTitle').textContent=it.name+' · '+cost+' '+currency+'/组';
+  document.getElementById('inspDesc').textContent=it.desc+stats;
+  document.getElementById('shopPurchaseMeta').textContent=(SHOP_PACK[it.id]?'将获得 '+(SHOP_PACK[it.id]*n)+' 个 · ':'')+'可用 '+getAvailableCurrency(me,it.cur)+' '+currency+(near?'':' · 仅可查看，需回基地');
+  buy.disabled=!!(me.dead||owned||!near||!n||getAvailableCurrency(me,it.cur)<total);
+  buy.textContent=owned?tag:(!near?'回基地购买':(!n||getAvailableCurrency(me,it.cur)<total?'资源不足':'购买 '+n+' 组 · '+total+' '+currency));
+}
+function buyBatch(p,id,n) {
+  const it=Object.values(SHOP_DATA).flat().find(x=>x.id===id);
+  if(!it||!Number.isInteger(n)||n<1||n>50||(!SHOP_PACK[id]&&n!==1))return 0;
+  const {cost}=getItemDynamicPriceAndTag(p,it);
+  if(p.dead||shopUnavailable(p,it)||getAvailableCurrency(p,it.cur)<cost*n)return 0;
+  let bought=0;for(let i=0;i<n;i++){if(!buyItem(p,id,true))break;bought++;}
+  if(Game.shopOpen&&p.role==='human1')refreshUnifiedArmoryVault();
+  return bought;
+}
+function triggerPurchase(me,itemId) {
+  const it=Object.values(SHOP_DATA).flat().find(x=>x.id===itemId);
+  if(!it)return;
+  const n=purchaseCount(me,it,document.getElementById('shopQty').value);
+  if(!n||shopUnavailable(me,it)||(!isNearOwnBase(me)&&Game.mode!=='tutorial')||getAvailableCurrency(me,it.cur)<n*getItemDynamicPriceAndTag(me,it).cost)return;
+  if(Game.mode==='lan'&&!Net.isHost) { Net.send({t:'buy',id:itemId,n}); document.getElementById('btnForgeBuySelected').disabled=true; }
+  else buyBatch(me,itemId,n);
 }
 
 // ============================================================================
@@ -2087,7 +2199,7 @@ function spendCurrency(p, cur, amount) {
   return true;
 }
 
-function buyItem(p, itemId) {
+function buyItem(p, itemId, silentRefresh = false) {
   if (!p || p.dead) return false;
   if (!isNearOwnBase(p) && Game.mode !== 'tutorial') {
     if (p.role === 'human1') Notifier.toast('s_far', '请回到自家主岛军需官旁锻造购买！');
@@ -2099,7 +2211,7 @@ function buyItem(p, itemId) {
 
   const tu = Game.teamUpgrades[p.team];
   const { cost, tag } = getItemDynamicPriceAndTag(p, item);
-  if (tag === 'MAX' || tag === '已激活') {
+  if (['MAX','已激活','已拥有','装备中'].includes(tag)) {
     if (p.role === 'human1') Notifier.toast('max_t', '该团队附魔已升至最高阶！');
     return false;
   }
@@ -2160,7 +2272,7 @@ function buyItem(p, itemId) {
   }
 
   Sfx.buy();
-  if (Game.shopOpen && p.role === 'human1') refreshUnifiedArmoryVault();
+  if (!silentRefresh && Game.shopOpen && p.role === 'human1') refreshUnifiedArmoryVault();
   return true;
 }
 
@@ -2304,8 +2416,15 @@ function canPlaceAt(p, tx, ty, isPlatform) {
   return true;
 }
 
-function getSmartBuildCell(p, modeOverride, preferMouse) {
+function getSmartBuildCell(p, modeOverride, preferMouse, target) {
   const wantPlatform = (modeOverride || p.buildMode) === 'platform';
+  if(target) {
+    const {tx,ty}=target;
+    const mat=target.material && ['wool','planks','endstone','obsidian'].includes(target.material) && p.blocks[target.material]>0 ? target.material : p.activeBlock;
+    const tileId=wantPlatform?T_PLATFORM:({wool:p.team===0?T_WOOL_RED:T_WOOL_BLUE,planks:T_PLANKS,endstone:T_ENDSTONE,obsidian:T_OBSIDIAN}[mat]);
+    if(!Number.isInteger(tx)||!Number.isInteger(ty)||Math.hypot((tx+.5)*TILE-p.x,(ty+.5)*TILE-(p.y-15))>5*TILE||!canPlaceAt(p,tx,ty,wantPlatform)||(!wantPlatform&&!(p.blocks[mat]>0)))return null;
+    return {tx,ty,tileId,isPlatform:wantPlatform,material:mat};
+  }
   if (wantPlatform) {
     if (preferMouse && !isMobileHudActive()) {
       const mtx = Math.floor(Mouse.wx / TILE), mty = Math.floor(Mouse.wy / TILE);
@@ -2320,7 +2439,8 @@ function getSmartBuildCell(p, modeOverride, preferMouse) {
       const underY = Math.floor((p.y + 4) / TILE);
       if (canPlaceAt(p, curX, underY, true)) return { tx: curX, ty: underY, tileId: T_PLATFORM, isPlatform: true };
     }
-    for (let s = 0; s <= 2; s++) {
+    const bridgeOrder=p.onGround?[1,2,0]:[0,1,2];
+    for (const s of bridgeOrder) {
       const tx = curX + p.facing * s;
       if (canPlaceAt(p, tx, footY, true)) return { tx, ty: footY, tileId: T_PLATFORM, isPlatform: true };
     }
@@ -2353,7 +2473,7 @@ function getSmartBuildCell(p, modeOverride, preferMouse) {
   return null;
 }
 
-function tryPlaceStructure(p, modeOverride, preferMouse) {
+function tryPlaceStructure(p, modeOverride, preferMouse, target) {
   if (p.dead || p.placeCd > 0) return false;
   const mode = modeOverride || p.buildMode;
   if (mode === 'platform') {
@@ -2361,7 +2481,7 @@ function tryPlaceStructure(p, modeOverride, preferMouse) {
       if (p.role === 'human1') Notifier.toast('no_plat', '木平台已用完！回铁匠铺仅需 2 铁锭即可买 24 个木平台');
       return false;
     }
-    const cell = getSmartBuildCell(p, 'platform', preferMouse);
+    const cell = getSmartBuildCell(p, 'platform', preferMouse, target);
     if (!cell) return false;
     p.platforms--; p.placeCd = 0.11;
     Game.grid[cell.ty][cell.tx] = T_PLATFORM; Game.hpGrid[cell.ty][cell.tx] = BLOCK_META[T_PLATFORM].hp;
@@ -2373,9 +2493,9 @@ function tryPlaceStructure(p, modeOverride, preferMouse) {
     if (p.role === 'human1') Notifier.toast('no_blk', '实心护床块为 0！回铁匠铺购买羊毛/木板（或按 Q 切木平台）');
     return false;
   }
-  const cell = getSmartBuildCell(p, 'solid', preferMouse);
+  const cell = getSmartBuildCell(p, 'solid', preferMouse, target);
   if (!cell) return false;
-  p.blocks[p.activeBlock]--; p.placeCd = 0.12;
+  p.activeBlock = cell.material || p.activeBlock; p.blocks[p.activeBlock]--; p.placeCd = 0.12;
   Game.grid[cell.ty][cell.tx] = cell.tileId; Game.hpGrid[cell.ty][cell.tx] = BLOCK_META[cell.tileId].hp;
   Game.stats.blocksPlaced[p.team]++; Sfx.place();
   return true;
@@ -2540,8 +2660,9 @@ function stepPlayerPhysics(p, inp, dt) {
   } else p.miningProg = 0;
 
   if (inp.rangedAct) fireRangedWeapon(p, inp.aimX, inp.aimY, inp.smartAim);
-  if (inp.placePlatform) tryPlaceStructure(p, 'platform', inp.preferMouse);
-  if (inp.placeSolid) tryPlaceStructure(p, 'solid', inp.preferMouse);
+  if (inp.placePlatform) tryPlaceStructure(p, 'platform', false, inp.preferMouse?{tx:Math.floor(inp.aimX/TILE),ty:Math.floor(inp.aimY/TILE)}:null);
+  if (inp.placeSolid && ['wool','planks','endstone','obsidian'].includes(inp.material) && p.blocks[inp.material]>0) p.activeBlock=inp.material;
+  if (inp.placeSolid) tryPlaceStructure(p, 'solid', false, inp.preferMouse?{tx:Math.floor(inp.aimX/TILE),ty:Math.floor(inp.aimY/TILE),material:inp.material}:null);
   if (inp.item && !p._prevItem) useConsumableSlot(p, inp.aimX, inp.aimY);
   p._prevItem = !!inp.item;
 
@@ -2698,18 +2819,28 @@ function detonateExplosion(wx, wy, isTnt, owner, team) {
 const Keys = {};
 const Mouse = { x: 0, y: 0, wx: 0, wy: 0, leftDown: false, rightDown: false };
 const Joy = { active: false, id: -1, dx: 0, dy: 0 };
-const MobBtn = { melee: false, ranged: false, platform: false, solid: false, jump: false, item: false };
+const MobBtn = { melee:false,ranged:false,platform:false,solid:false,jump:false,item:false,drop:false };
+const TouchBuild={enabled:false,id:null,tx:0,ty:0};
+function clearTouchInput(){
+  for(const k of Object.keys(MobBtn))MobBtn[k]=false;
+  for(const k of Object.keys(Keys))Keys[k]=false;
+  Joy.active=false;Joy.id=-1;Joy.dx=Joy.dy=0;Mouse.leftDown=Mouse.rightDown=false;TouchBuild.id=null;
+  const knob=document.getElementById('joyKnob');if(knob)knob.style.transform='translate(0px,0px)';
+}
+function touchBuildTarget(me){return {tx:TouchBuild.tx,ty:TouchBuild.ty,material:me.activeBlock};}
 
 function isMobileHudActive() {
   if (Game.mobileUiMode === 'on') return true;
   if (Game.mobileUiMode === 'off') return false;
-  return ('ontouchstart' in window) || window.innerWidth <= 850;
+  return !!(window.matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0);
 }
 function updateMobileVisibility() {
+  document.getElementById('app').classList.toggle('touch-layout',isMobileHudActive());
   document.getElementById('touchControls').classList.toggle('hidden', !(Game.running && UIState.screen === 'battle' && isMobileHudActive()));
 }
 
 function getHuman1Input(p) {
+  if(Game.shopOpen||Game.paused||Game.over)return {moveX:0};
   let mx = 0;
   if (Keys['KeyA'] || (Game.mode !== 'local2p' && Keys['ArrowLeft'])) mx -= 1;
   if (Keys['KeyD'] || (Game.mode !== 'local2p' && Keys['ArrowRight'])) mx += 1;
@@ -2717,7 +2848,7 @@ function getHuman1Input(p) {
 
   const jump = !!(Keys['KeyW'] || Keys['Space'] || (Game.mode !== 'local2p' && Keys['ArrowUp']) || MobBtn.jump || (Joy.active && Joy.dy < -0.62));
   const sneak = !!(Keys['KeyS'] || Keys['KeyC'] || Keys['ControlLeft'] || Game.mobileSneakLock || (Joy.active && Joy.dy > 0.45));
-  const dropThrough = !!p._doubleDownTrigger; p._doubleDownTrigger = false;
+  const dropThrough = !!(p._doubleDownTrigger || MobBtn.drop); p._doubleDownTrigger = false;
 
   const mLeft = !isMobileHudActive() && Mouse.leftDown;
   const mRight = !isMobileHudActive() && Mouse.rightDown;
@@ -2725,13 +2856,13 @@ function getHuman1Input(p) {
   // Effortless Separated Actions!
   const meleeAct = !!(Keys['KeyJ'] || MobBtn.melee || (mLeft && p.selectedSlot === 0));
   const rangedAct = !!(Keys['KeyF'] || MobBtn.ranged || (mLeft && p.selectedSlot === 1));
-  const placePlatform = !!(MobBtn.platform || ((mRight || (mLeft && p.selectedSlot === 2)) && p.buildMode === 'platform') || (Game.mode === 'local2p' && Keys['KeyG'] && p.buildMode === 'platform'));
-  const placeSolid = !!(MobBtn.solid || ((mRight || (mLeft && p.selectedSlot === 3)) && p.buildMode === 'solid') || (Game.mode === 'local2p' && Keys['KeyG'] && p.buildMode === 'solid'));
+  const placePlatform = !!((MobBtn.platform && !TouchBuild.enabled) || ((mRight || (mLeft && p.selectedSlot === 2)) && p.buildMode === 'platform') || (Game.mode === 'local2p' && Keys['KeyG'] && p.buildMode === 'platform'));
+  const placeSolid = !!((MobBtn.solid && !TouchBuild.enabled) || ((mRight || (mLeft && p.selectedSlot === 3)) && p.buildMode === 'solid') || (Game.mode === 'local2p' && Keys['KeyG'] && p.buildMode === 'solid'));
   const item = !!(Keys['KeyR'] || MobBtn.item || (mLeft && p.selectedSlot === 4));
 
   return {
     moveX: mx, jump, sneak, dropThrough,
-    meleeAct, rangedAct, placePlatform, placeSolid, item,
+    meleeAct, rangedAct, placePlatform, placeSolid, item, material:p.activeBlock,
     smartAim: isMobileHudActive() || !!Keys['KeyF'],
     preferMouse: !isMobileHudActive() && (mRight || mLeft),
     aimX: !isMobileHudActive() && Game.mode !== 'local2p' ? Mouse.wx : p.x + p.facing * 160,
@@ -2839,7 +2970,13 @@ const Net = {
     if (!m || !m.t) return;
     if (m.t === 'hello' && this.isHost) { this.connected = true; Game.remotePeerName = m.name || '蓝方骑士'; startMatch('lan', Game.remotePeerName); }
     else if (m.t === 'start' && !this.isHost) { this.connected = true; startClientMatch(m.init); }
-    else if (m.t === 'in' && this.isHost) this.remoteInput = m.d;
+    else if (m.t === 'in' && this.isHost && m.d && typeof m.d==='object') this.remoteInput = m.d;
+    else if (m.t === 'buy' && this.isHost && Game.running && Game.mode==='lan' && !Game.over) {
+      const p=Game.players.find(q=>q.role==='remote');if(p)buyBatch(p,m.id,m.n);
+    }
+    else if (m.t === 'build' && this.isHost && Game.running && Game.mode==='lan' && !Game.over && !Game.paused) {
+      const p=Game.players.find(q=>q.role==='remote');if(p && ['platform','solid'].includes(m.mode))tryPlaceStructure(p,m.mode,false,{tx:m.tx,ty:m.ty,material:m.material});
+    }
     else if (m.t === 'snap' && !this.isHost) applySnapshot(m.s);
     else if (m.t === 'rematch' && this.isHost) startMatch('lan', Game.remotePeerName);
   },
@@ -3238,6 +3375,7 @@ function applySnapshot(s) {
   Game.projectiles = (s.pr || []).map((q) => ({ kind: q.k, x: q.x, y: q.y, vx: q.vx, vy: q.vy }));
   Game.tnts = (s.tn || []).map((t) => ({ x: t.x, y: t.y, fuse: t.f }));
   if (s.over && !Game.over) checkVictory();
+  if(Game.shopOpen&&performance.now()-(UIState.lastShopSync||0)>250){UIState.lastShopSync=performance.now();refreshUnifiedArmoryVault();}
 }
 
 // ============================================================================
@@ -3260,7 +3398,7 @@ function renderWorld() {
     const z = Math.max(0.42, Math.min(1.0, Math.min(W / (Math.abs(p1.x - p2.x) + 380), H / (Math.abs(p1.y - p2.y) + 280))));
     Cam.zoom += (z - Cam.zoom) * 0.09; Cam.x += (mx - Cam.x) * 0.12; Cam.y += (my - Cam.y) * 0.12;
   } else if (me) {
-    const tz = W < 640 ? 0.72 : (W < 860 ? 0.84 : 1.02);
+    const tz = isMobileHudActive()?Math.max(.66,Math.min(1.02,H/410,W/680)):(W < 640 ? 0.72 : (W < 860 ? 0.84 : 1.02));
     Cam.zoom += (tz - Cam.zoom) * 0.08; Cam.x += (me.x - Cam.x) * 0.15; Cam.y += ((me.y - 30) - Cam.y) * 0.15;
   }
 
@@ -3293,9 +3431,12 @@ function renderWorld() {
 
   // Ghost Placement Preview (Shows Gold Plank Preview for Platform, Cyan Box for Solid Block!)
   if (me && !me.dead) {
-    const cell = getSmartBuildCell(me, me.buildMode, !isMobileHudActive());
+    const mode=MobBtn.platform?'platform':MobBtn.solid?'solid':me.buildMode;
+    const precise=TouchBuild.enabled&&TouchBuild.id!==null;
+    const cell=getSmartBuildCell(me,mode,!isMobileHudActive(),precise?touchBuildTarget(me):null);
+    if(precise&&!cell){ctx.strokeStyle='#fb7185';ctx.lineWidth=2;ctx.strokeRect(TouchBuild.tx*TILE+2,TouchBuild.ty*TILE+2,TILE-4,TILE-4);}
     if (cell && ((cell.isPlatform && me.platforms > 0) || (!cell.isPlatform && totalSolidBlocks(me) > 0))) {
-      ctx.strokeStyle = cell.isPlatform ? 'rgba(253, 224, 71, 0.85)' : 'rgba(103, 232, 249, 0.85)';
+      ctx.strokeStyle='#86efac';ctx.fillStyle='rgba(134,239,172,.25)';ctx.fillRect(cell.tx*TILE+2,cell.ty*TILE+2,TILE-4,cell.isPlatform?9:TILE-4);
       ctx.lineWidth = 2;
       ctx.strokeRect(cell.tx * TILE + 2, cell.ty * TILE + 2, TILE - 4, cell.isPlatform ? 9 : TILE - 4);
     }
@@ -3657,6 +3798,7 @@ function selectSlot(idx) {
 
 function toggleArmoryModal(force, cat, mobSub) {
   Game.shopOpen = typeof force === 'boolean' ? force : !Game.shopOpen;
+  clearTouchInput();
   if (cat) {
     Game.shopCat = cat;
     document.querySelectorAll('.bookmark-tab').forEach((b) => b.classList.toggle('active', b.dataset.cat === cat));
@@ -3729,13 +3871,16 @@ window.onload = () => {
 
   const canvas = document.getElementById('gameCanvas');
   const resize = () => {
-    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    canvas.width = Math.max(1,canvas.clientWidth); canvas.height = Math.max(1,canvas.clientHeight);
+    clearTouchInput();
     updateMobileVisibility();
     if (Game.shopOpen) syncMobileShopSubView();
     if (Game.running) renderWorld();
   };
   resize();
   window.addEventListener('resize', resize);
+  window.addEventListener('blur',clearTouchInput);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTouchInput();});
 
   document.getElementById('btnEnterHub').addEventListener('click', () => { Sfx.uiStart(); gotoScreen('hub'); });
   document.getElementById('btnHubToTitle').addEventListener('click', () => { Sfx.uiClick(); gotoScreen('title'); });
@@ -3825,6 +3970,8 @@ window.onload = () => {
   document.getElementById('btnMobViewShop').addEventListener('click', () => { UIState.mobShopSubView = 'shop'; syncMobileShopSubView(); Sfx.uiClick(); });
   document.getElementById('btnMobViewVault').addEventListener('click', () => { UIState.mobShopSubView = 'vault'; syncMobileShopSubView(); Sfx.uiClick(); });
 
+  document.getElementById('tMobileShop').addEventListener('click',()=>toggleArmoryModal(true,undefined,'shop'));
+  document.getElementById('shopQty').addEventListener('change',()=>{const me=Game.players.find(p=>p.role==='human1'),it=Object.values(SHOP_DATA).flat().find(x=>x.id===UIState.selectedShopItemId);if(me&&it)updateInspectorStrip(me,it);});
   document.getElementById('btnForgeBuySelected').addEventListener('click', () => {
     const me = Game.players.find((p) => p.role === 'human1');
     if (me && UIState.selectedShopItemId) triggerPurchase(me, UIState.selectedShopItemId);
@@ -3832,6 +3979,7 @@ window.onload = () => {
 
   document.querySelectorAll('.bookmark-tab').forEach((btn) => {
     btn.addEventListener('click', () => {
+      document.getElementById('shopQty').value='1';
       Game.shopCat = btn.dataset.cat;
       UIState.mobShopSubView = 'shop';
       document.querySelectorAll('.bookmark-tab').forEach((b) => b.classList.toggle('active', b === btn));
@@ -3899,7 +4047,7 @@ window.onload = () => {
   const joyZone = document.getElementById('joystickZone'), joyKnob = document.getElementById('joyKnob');
   let lastJoyDownPull = 0;
   const updateJoy = (cxClient, cyClient) => {
-    const r = joyZone.getBoundingClientRect(), cx = r.left + r.width * 0.5, cy = r.top + r.height * 0.5, maxR = 40;
+    const r = joyZone.getBoundingClientRect(), cx = r.left + r.width * 0.5, cy = r.top + r.height * 0.5, maxR = Math.max(22,r.width*.33);
     let dx = cxClient - cx, dy = cyClient - cy;
     const d = Math.hypot(dx, dy);
     if (d > maxR) { dx = (dx / d) * maxR; dy = (dy / d) * maxR; }
@@ -3914,17 +4062,19 @@ window.onload = () => {
     }
   };
   const resetJoy = () => { Joy.active = false; Joy.id = -1; Joy.dx = 0; Joy.dy = 0; joyKnob.style.transform = 'translate(0px,0px)'; };
-  joyZone.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sfx.init(); Joy.active = true; Joy.id = ev.pointerId; joyZone.setPointerCapture(ev.pointerId); updateJoy(ev.clientX, ev.clientY); });
+  joyZone.addEventListener('pointerdown', (ev) => { ev.preventDefault(); if(Joy.active)return; Sfx.init(); Joy.active = true; Joy.id = ev.pointerId; joyZone.setPointerCapture(ev.pointerId); updateJoy(ev.clientX, ev.clientY); });
   joyZone.addEventListener('pointermove', (ev) => { if (Joy.active && ev.pointerId === Joy.id) updateJoy(ev.clientX, ev.clientY); });
   joyZone.addEventListener('pointerup', (ev) => { if (ev.pointerId === Joy.id) resetJoy(); });
   joyZone.addEventListener('pointercancel', (ev) => { if (ev.pointerId === Joy.id) resetJoy(); });
+  joyZone.addEventListener('lostpointercapture',ev=>{if(ev.pointerId===Joy.id)resetJoy();});
 
-  const bindMob = (id, k) => {
-    const el = document.getElementById(id), set = (v) => { MobBtn[k] = v; };
-    el.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sfx.init(); set(true); });
-    el.addEventListener('pointerup', () => set(false));
-    el.addEventListener('pointerleave', () => set(false));
-    el.addEventListener('pointercancel', () => set(false));
+  const bindMob = (id,k) => {
+    const el=document.getElementById(id);let activeId=null;
+    const reset=ev=>{if(activeId===ev.pointerId){activeId=null;MobBtn[k]=false;}};
+    el.addEventListener('pointerdown',ev=>{ev.preventDefault();if(activeId!==null&&MobBtn[k])return;activeId=ev.pointerId;el.setPointerCapture(ev.pointerId);Sfx.init();MobBtn[k]=true;
+      if(k==='platform'||k==='solid'){const me=Game.players.find(p=>p.role==='human1');if(me){me.buildMode=k;me.selectedSlot=k==='platform'?2:3;for(let i=0;i<5;i++)document.getElementById('slot'+i).classList.toggle('selected',i===me.selectedSlot);}}
+    });
+    for(const e of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(e,reset);
   };
   bindMob('tMelee', 'melee');
   bindMob('tRanged', 'ranged');
@@ -3932,6 +4082,14 @@ window.onload = () => {
   bindMob('tSolid', 'solid');
   bindMob('tJump', 'jump');
   bindMob('tItem', 'item');
+  bindMob('tDrop','drop');
+  const precision=document.getElementById('tPrecision');
+  precision.addEventListener('click',()=>{TouchBuild.enabled=!TouchBuild.enabled;TouchBuild.id=null;precision.textContent='精确建造：'+(TouchBuild.enabled?'开':'关');precision.classList.toggle('active-tab',TouchBuild.enabled);if(TouchBuild.enabled)Notifier.toast('precision','选择平台/实块后，拖动战场瞄准，松手放置');});
+  const setTarget=ev=>{const r=canvas.getBoundingClientRect();TouchBuild.tx=Math.floor((((ev.clientX-r.left)*canvas.width/r.width-canvas.width*.5)/Cam.zoom+Cam.x)/TILE);TouchBuild.ty=Math.floor((((ev.clientY-r.top-22)*canvas.height/r.height-canvas.height*.5)/Cam.zoom+Cam.y)/TILE);};
+  canvas.addEventListener('pointerdown',ev=>{if(ev.pointerType==='mouse'||!TouchBuild.enabled||!Game.running||Game.shopOpen||Game.paused||Game.over||TouchBuild.id!==null)return;ev.preventDefault();TouchBuild.id=ev.pointerId;canvas.setPointerCapture(ev.pointerId);setTarget(ev);});
+  canvas.addEventListener('pointermove',ev=>{if(ev.pointerId===TouchBuild.id)setTarget(ev);});
+  canvas.addEventListener('pointerup',ev=>{if(ev.pointerId!==TouchBuild.id)return;setTarget(ev);TouchBuild.id=null;const me=Game.players.find(p=>p.role==='human1');if(!me||Game.shopOpen||Game.paused||Game.over)return;const target=touchBuildTarget(me),mode=me.buildMode;if(!getSmartBuildCell(me,mode,false,target)||(mode==='platform'&&me.platforms<=0)){Notifier.toast('bad_build','无法放置：距离过远、位置被占用或材料不足');return;}if(Game.mode==='lan'&&!Net.isHost)Net.send({t:'build',mode,...target});else tryPlaceStructure(me,mode,false,target);});
+  for(const e of ['pointercancel','lostpointercapture'])canvas.addEventListener(e,ev=>{if(ev.pointerId===TouchBuild.id)TouchBuild.id=null;});
 
   document.getElementById('tSneak').addEventListener('click', (ev) => {
     Game.mobileSneakLock = !Game.mobileSneakLock;
