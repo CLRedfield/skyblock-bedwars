@@ -867,6 +867,19 @@
 #eventAnomaly{position:absolute;left:50%;top:58px;transform:translateX(-50%);max-width:42vw;text-align:center;pointer-events:none;background:#171e2de8;border:1px solid #b89655;color:#ffe2a1;padding:4px 9px;font-size:11px;font-weight:800;z-index:18;line-height:1.35}
 @media(orientation:landscape) and (max-height:540px){.hero-dialog{padding:8px;gap:6px}.hero-section{padding:6px}#heroSkinGrid{max-height:126px;grid-template-columns:repeat(4,minmax(0,1fr))}.skin-card{min-height:55px;font-size:10px}.skin-card canvas{height:29px;width:27px}.hero-actions button{min-height:36px}#eventAnomaly{top:50px;max-width:36vw}}
 @media(orientation:portrait) and (max-width:600px){.hero-layout{grid-template-columns:1fr}#heroSkinGrid{max-height:190px}#eventAnomaly{top:148px;max-width:78vw}}
+/* V6 responsive polish */
+.touch-layout #shopModal .armory-vault-shell{flex-direction:column;align-items:stretch;height:100%;padding:0}
+.touch-layout #shopModal .bookmark-rail{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;flex-shrink:0;margin:0}
+.touch-layout #shopModal .bookmark-tab,.touch-layout #shopModal .bookmark-tab.active{width:auto;min-width:max-content;height:34px;flex-direction:row;margin:0;padding:3px 7px}
+.touch-layout #shopModal .armory-vault-main{display:flex;flex:1;flex-direction:column;overflow:hidden;gap:5px;padding:5px}
+.touch-layout #shopModal .mobile-shop-view-bar{display:flex;flex-shrink:0}
+.touch-layout #shopModal .mahogany-header-plaque{display:none}
+.touch-layout #cabinetPaneLeft{flex:1;min-height:0;overflow:auto}
+.touch-layout #shopModal .ender-vault-cabinet{flex:1;min-height:0;overflow:auto}
+#shopModal .inspector-banner>div:first-child{flex:1 0 auto!important;overflow:visible!important}
+#shopModal .shop-buy-row{position:sticky;bottom:0;background:#1b202c;padding:4px 0;z-index:2}
+@media(orientation:landscape) and (max-height:540px){.touch-layout #cabinetPaneLeft{overflow:hidden}.touch-layout #shopModal .inspector-banner{overflow:auto}}
+@media(orientation:portrait) and (max-width:600px){.touch-layout #hudBottom{bottom:calc(190px + env(safe-area-inset-bottom))}.touch-layout #tPrecision{bottom:calc(240px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
@@ -1656,7 +1669,7 @@ const CLASS_DATA = {
  architect:{name:'建筑师',desc:'购买各类建材时额外获得25%数量。'},
  demolition:{name:'爆破专家',desc:'TNT额外破坏外沿方块，对玩家爆炸范围+20%，近战伤害-10%。'},
  miner:{name:'矿工',desc:'挖掘速度+35%。'},
- defender:{name:'守城工匠',desc:'己床附近放置的实心防御块耐久+30%。'},
+ defender:{name:'守城工匠',desc:'己床附近放置的实心防御块挖掘耐久+30%。'},
  scout:{name:'空岛游侠',desc:'跳跃力度+15%，每条命一次虚空救援。'},
  bridge:{name:'桥梁工程师',desc:'平台放置冷却-25%。'},
  merchant:{name:'商人',desc:'购买建材和消耗品返还10%货币，按币种累计至整数结算到保险箱。'},
@@ -1716,7 +1729,7 @@ function startAnomaly(id){
 function updateAnomaly(dt){
  if(!Game.rules.events||Game.mode==='tutorial')return;
  const a=Game.anomaly;
- if(a.phase==='idle'&&Game.elapsed>=a.nextAt&&Game.matchTime>30){
+ if(a.phase==='idle'&&Game.elapsed>=a.nextAt){
    let ids=Object.keys(EVENT_DATA).filter(id=>!a.used.includes(id));if(!ids.length){a.used=[];ids=Object.keys(EVENT_DATA).filter(id=>id!==a.id)}
    a.id=ids[Math.floor(Math.random()*ids.length)];a.used.push(a.id);a.phase='warning';a.remaining=5;return;
  }
@@ -1838,6 +1851,9 @@ function skinRows(id){
  if(shape==='horns'){paint(3,0,3,5,'e');paint(14,0,3,5,'e');paint(5,4,10,5,'c');paint(7,6,2,1,'e');paint(12,6,2,1,'e');paint(9,8,4,2,'h');}
  if(shape==='crown'){paint(5,0,1,4,'e');paint(9,0,2,4,'e');paint(14,0,1,4,'e');paint(5,3,10,2,'e');paint(10,3,1,1,'h');paint(5,7,2,5,'h');paint(13,7,2,5,'h');}
  paint(7,10,6,1,'c');paint(8,11,4,2,'h');paint(9,12,2,1,'t');
+ if(['witch','hood','crown','beak'].includes(shape)){paint(2,11,3,6,'c');paint(3,14,3,4,'h');paint(14,13,2,5,'c');paint(6,15,8,2,'c');}
+ if(['engineer','pirate','hat','horns','halo'].includes(shape)){paint(6,11,2,3,'e');paint(13,11,2,3,'e');paint(6,15,8,1,'h');}
+ if(shape==='slime'){paint(6,11,8,4,'h');paint(9,12,2,2,'e');paint(6,15,8,1,'c');}
  SKIN_ROWS[id]=grid.map(row=>row.join(''));return SKIN_ROWS[id];
 }
 function drawSkinThumb(canvas,id,team=0){
@@ -1901,6 +1917,7 @@ const UIState = {
 
 function gotoScreen(scr) {
   clearTouchInput();
+  if(scr!=='battle'&&Game.running&&Game.mode==='lan'){Net.send({t:'matchLeave'});Net.reset();}
   UIState.screen = scr;
   document.getElementById('screenTitle').classList.toggle('hidden', scr !== 'title');
   document.getElementById('lobbyOverlay').classList.toggle('hidden', scr !== 'hub');
@@ -1910,7 +1927,7 @@ function gotoScreen(scr) {
   document.getElementById('eventFeed').classList.toggle('hidden', !inBattle);
   document.getElementById('slotActionHint').classList.toggle('hidden', !inBattle);
   if (!inBattle) {
-    Game.running = false;
+    Game.running=false;Game.shopOpen=false;
     ['tutorialBanner','baseActionBar','touchControls','shopModal','helpOverlay','gameOverOverlay','criticalAlertBar','eventAnomaly'].forEach((id) => {
       document.getElementById(id).classList.add('hidden');
     });
@@ -2015,7 +2032,7 @@ function renderSanctuaryRoom(ts) {
 
 // 1:1 Exquisite Blacksmith Display Cabinet + 4x2 Ender Vault Renderer!
 function syncMobileShopSubView() {
-  const isNarrow = isMobileHudActive() || window.innerHeight <= 540;
+  const isNarrow = isMobileHudActive() || window.innerWidth <= 850 || window.innerHeight <= 540;
   const leftP = document.getElementById('cabinetPaneLeft');
   const rightP = document.getElementById('vaultPaneRight');
   if (!isNarrow) {
@@ -2059,6 +2076,7 @@ function getItemDynamicPriceAndTag(me,it){
  v.cost=Math.max(1,v.cost);return v;
 }
 function packSize(me,id){const n=SHOP_PACK[id]||1;return job(me,'architect')&&['platform','wool','planks','endstone','obsidian'].includes(id)?Math.floor(n*1.25):n;}
+function shopDisplayName(me,it){if(!SHOP_PACK[it.id])return it.name;return it.name.replace(/\s*×\s*\d+\s*$/,'')+' ×'+packSize(me,it.id);}
 function refreshUnifiedArmoryVault() {
   const me = Game.players.find((p) => p.role === 'human1') || Game.players[0];
   if (!me) return;
@@ -2076,8 +2094,9 @@ function refreshUnifiedArmoryVault() {
 
   // Render Fixed 12-Socket Chiseled Stone Display Grid (Just like Sheet 2!)
   const grid = document.getElementById('shopGrid');
-  const shopScroll = grid.parentElement.scrollTop;
-  grid.innerHTML = '';
+  const shopScroll=grid.parentElement.scrollTop;
+  const shopKey=JSON.stringify([Game.shopCat,me.id,me.job,...items.map(it=>[it.id,getItemDynamicPriceAndTag(me,it),packSize(me,it.id)])]);
+  if(grid.dataset.shopKey!==shopKey){grid.dataset.shopKey=shopKey;grid.innerHTML='';
   const totalSlots = items.length;
   for (let idx = 0; idx < totalSlots; idx++) {
     const it = items[idx];
@@ -2094,7 +2113,7 @@ function refreshUnifiedArmoryVault() {
     btn.className = 'stone-display-socket' + (UIState.selectedShopItemId === it.id ? ' active-sel' : '');
     btn.innerHTML = `
       ${tag ? `<span class="socket-owned-tag">${tag}</span>` : ''}
-      <img class="px-img" width="40" height="40" src="${PixelAtlas.url(icoKey)}" alt=""><span class="shop-item-name">${it.name}</span>
+      <img class="px-img" width="40" height="40" src="${PixelAtlas.url(icoKey)}" alt=""><span class="shop-item-name">${shopDisplayName(me,it)}</span>
       <div class="socket-price-pill">
         <img class="px-img" width="13" height="13" src="${PixelAtlas.url(it.cur)}" alt="">
         <span>${tag === 'MAX' ? '满' : cost}</span>
@@ -2110,14 +2129,17 @@ function refreshUnifiedArmoryVault() {
     grid.appendChild(btn);
   }
 
-  grid.parentElement.scrollTop = shopScroll;
+  grid.parentElement.scrollTop=shopScroll;
+  }
   const curSel = items.find((x) => x.id === UIState.selectedShopItemId) || items[0];
   if (curSel) updateInspectorStrip(me, curSel);
 
   // Render 4x2 Backpack Grid vs 4x2 Ender Vault Grid!
   const bpGrid = document.getElementById('vaultBackpackGrid');
   const sfGrid = document.getElementById('vaultSafeGrid');
-  bpGrid.innerHTML = ''; sfGrid.innerHTML = '';
+  const vaultKey=JSON.stringify([me.id,near,me.iron,me.gold,me.diamond,me.emerald,me.chest]);
+  if(bpGrid.dataset.vaultKey===vaultKey)return;bpGrid.dataset.vaultKey=vaultKey;
+  bpGrid.innerHTML='';sfGrid.innerHTML='';
   const curKeys = ['iron', 'gold', 'diamond', 'emerald'];
   for (let i = 0; i < 8; i++) {
     const k = curKeys[i];
@@ -2129,7 +2151,7 @@ function refreshUnifiedArmoryVault() {
       bCell.title = '点击存入末影保险箱';
       bCell.addEventListener('click', () => {
         if (!near) { Notifier.toast('v_far', '需回到自家主岛末影箱旁存入！'); return; }
-        me.chest[k] += me[k]; me[k] = 0; Sfx.buy(); refreshUnifiedArmoryVault();
+        requestVaultTransfer(me,'deposit',k);
       });
     }
     bpGrid.appendChild(bCell);
@@ -2142,7 +2164,7 @@ function refreshUnifiedArmoryVault() {
       sCell.title = '点击取回随身背包';
       sCell.addEventListener('click', () => {
         if (!near) { Notifier.toast('v_far', '需回到自家主岛末影箱旁取出！'); return; }
-        me[k] += me.chest[k]; me.chest[k] = 0; Sfx.pickup(true); refreshUnifiedArmoryVault();
+        requestVaultTransfer(me,'withdraw',k);
       });
     }
     sfGrid.appendChild(sCell);
@@ -2171,11 +2193,15 @@ function updateInspectorStrip(me,it) {
   const m=it.id.startsWith('m_')?MELEE_WEAPONS[mkey]:null, rw=RANGED_WEAPONS[rkey];
   const rdamage={r_boom:'5.2',r_bow:'6.2',r_frost:'5.8',r_xbow:'4.6 ×3',r_fire:'4.5 范围爆炸',r_thunder:'7.5'};
   const stats=m?'｜基础伤害 '+m.dmg+' · 间隔 '+m.cd+'秒 · 射程 '+m.reach+' · 击退 '+m.kb:rw?'｜基础伤害 '+rdamage[it.id]+' · 射击间隔 '+rw.cd+'秒 · '+(rw.freeAmmo?'无限弹药':'消耗弹药'):'';
-  document.getElementById('inspTitle').textContent=it.name+' · '+cost+' '+currency+'/组';
-  document.getElementById('inspDesc').textContent=it.desc+stats;
+  document.getElementById('inspTitle').textContent=shopDisplayName(me,it)+' · '+cost+' '+currency+'/组';
+  let compare='';
+  if(/^boots[123]$/.test(it.id)){const next=BOOTS_TIERS[Number(it.id.slice(-1))];compare='｜移速 '+BOOTS_TIERS[me.bootsTier].baseSpd+' → '+next.baseSpd+(next.doubleJump?' · 二段跳':'');}
+  if(/^armor[123]$/.test(it.id)){const next=ARMOR_TIERS[Number(it.id.slice(-1))];compare='｜减伤 '+Math.round(ARMOR_TIERS[me.armorTier].red*100)+'% → '+Math.round(next.red*100)+'%';}
+  document.getElementById('inspDesc').textContent=it.desc+stats+compare;
   document.getElementById('shopPurchaseMeta').textContent=(SHOP_PACK[it.id]?'将获得 '+(packSize(me,it.id)*n)+' 个 · ':'')+'可用 '+getAvailableCurrency(me,it.cur)+' '+currency+(near?'':' · 仅可查看，需回基地');
-  buy.disabled=!!(me.dead||owned||!near||!n||getAvailableCurrency(me,it.cur)<total);
-  buy.textContent=owned?tag:(!near?'回基地购买':(!n||getAvailableCurrency(me,it.cur)<total?'资源不足':'购买 '+n+' 组 · '+total+' '+currency));
+  const pending=Game.mode==='lan'&&!Net.isHost&&Net.buyPending&&performance.now()-Net.buyPending.at<2500;
+  buy.disabled=!!(pending||me.dead||owned||!near||!n||getAvailableCurrency(me,it.cur)<total);
+  buy.textContent=pending?'购买请求确认中…':owned?tag:(!near?'回基地购买':(!n||getAvailableCurrency(me,it.cur)<total?'资源不足':'购买 '+n+' 组 · '+total+' '+currency));
 }
 function buyBatch(p,id,n) {
   const it=Object.values(SHOP_DATA).flat().find(x=>x.id===id);
@@ -2191,7 +2217,7 @@ function triggerPurchase(me,itemId) {
   if(!it)return;
   const n=purchaseCount(me,it,document.getElementById('shopQty').value);
   if(!n||shopUnavailable(me,it)||(!isNearOwnBase(me)&&Game.mode!=='tutorial')||getAvailableCurrency(me,it.cur)<n*getItemDynamicPriceAndTag(me,it).cost)return;
-  if(Game.mode==='lan'&&!Net.isHost) { Net.send({t:'buy',id:itemId,n}); document.getElementById('btnForgeBuySelected').disabled=true; }
+  if(Game.mode==='lan'&&!Net.isHost){if(Net.buyPending&&performance.now()-Net.buyPending.at<2500)return;Net.buyPending={at:performance.now(),seq:++Net.buySeq};Net.send({t:'buy',id:itemId,n,seq:Net.buyPending.seq});updateInspectorStrip(me,it);}
   else buyBatch(me,itemId,n);
 }
 
@@ -2475,7 +2501,19 @@ function buyItem(p, itemId, silentRefresh = false) {
   return true;
 }
 
+function vaultTransfer(p,dir,key='all'){
+ if(!p||p.dead||(!isNearOwnBase(p)&&Game.mode!=='tutorial')||!['deposit','withdraw'].includes(dir))return false;
+ const keys=['iron','gold','diamond','emerald'];if(key!=='all'&&!keys.includes(key))return false;
+ for(const k of key==='all'?keys:[key]){if(dir==='deposit'){p.chest[k]+=p[k];p[k]=0;}else{p[k]+=p.chest[k];p.chest[k]=0;}}
+ if(p.role==='human1'){Sfx.buy();if(Game.shopOpen)refreshUnifiedArmoryVault();}return true;
+}
+function requestVaultTransfer(p,dir,key='all'){
+ if(!isNearOwnBase(p)&&Game.mode!=='tutorial'){Notifier.toast('v_far','需回到自家基地存取');return false;}
+ if(Game.mode==='lan'&&!Net.isHost){Net.send({t:'vault',dir,key});return true;}
+ return vaultTransfer(p,dir,key);
+}
 function depositAllToChest(p) {
+  if(Game.mode==='lan'&&!Net.isHost){requestVaultTransfer(p,'deposit');return;}
   if (!isNearOwnBase(p) && Game.mode !== 'tutorial') { Notifier.toast('v_far', '需回到自家主岛末影箱旁存放！'); return; }
   if (p.iron + p.gold + p.diamond + p.emerald === 0) { Notifier.toast('v_emp', '随身背包暂无矿产可存'); return; }
   p.chest.iron += p.iron; p.iron = 0; p.chest.gold += p.gold; p.gold = 0;
@@ -2484,6 +2522,7 @@ function depositAllToChest(p) {
   if (Game.shopOpen) refreshUnifiedArmoryVault();
 }
 function withdrawAllFromChest(p) {
+  if(Game.mode==='lan'&&!Net.isHost){requestVaultTransfer(p,'withdraw');return;}
   if (!isNearOwnBase(p) && Game.mode !== 'tutorial') { Notifier.toast('v_far', '需回到自家主岛末影箱旁取出！'); return; }
   if (p.chest.iron + p.chest.gold + p.chest.diamond + p.chest.emerald === 0) { Notifier.toast('v_emp2', '末影保险箱目前为空'); return; }
   p.iron += p.chest.iron; p.chest.iron = 0; p.gold += p.chest.gold; p.chest.gold = 0;
@@ -2624,7 +2663,8 @@ function getSmartBuildCell(p, modeOverride, preferMouse, target) {
   const wantPlatform = (modeOverride || p.buildMode) === 'platform';
   if(target) {
     const {tx,ty}=target;
-    const mat=target.material && ['wool','planks','endstone','obsidian'].includes(target.material) && p.blocks[target.material]>0 ? target.material : p.activeBlock;
+    const materials=['wool','planks','endstone','obsidian'];
+    const mat=materials.includes(target.material)&&p.blocks[target.material]>0?target.material:(p.blocks[p.activeBlock]>0?p.activeBlock:materials.find(k=>p.blocks[k]>0));
     const tileId=wantPlatform?T_PLATFORM:({wool:p.team===0?T_WOOL_RED:T_WOOL_BLUE,planks:T_PLANKS,endstone:T_ENDSTONE,obsidian:T_OBSIDIAN}[mat]);
     if(!Number.isInteger(tx)||!Number.isInteger(ty)||Math.hypot((tx+.5)*TILE-p.x,(ty+.5)*TILE-(p.y-15))>5*TILE||!canPlaceAt(p,tx,ty,wantPlatform)||(!wantPlatform&&!(p.blocks[mat]>0)))return null;
     return {tx,ty,tileId,isPlatform:wantPlatform,material:mat};
@@ -2816,7 +2856,7 @@ function stepPlayerPhysics(p, inp, dt) {
   // Horizontal Move + SNEAK HARD EDGE-LOCK!
   const oldX = p.x;
   let nextX = Math.max(TILE, Math.min((WORLD_W - 1) * TILE, p.x + p.vx));
-  if (p.sneaking && p.onGround && p.knockbackLock <= 0 && !hasGroundSupportAt(nextX, p.y, p.dropTimer)) {
+  if ((p.sneaking || (inp.placePlatform && p.platforms>0 && !inp.jump && !inp.dropThrough)) && p.onGround && p.knockbackLock <= 0 && !hasGroundSupportAt(nextX,p.y,p.dropTimer)) {
     nextX = oldX; p.vx = 0;
   }
   p.x = nextX;
@@ -2868,6 +2908,7 @@ function stepPlayerPhysics(p, inp, dt) {
   if (inp.placePlatform) tryPlaceStructure(p, 'platform', false, inp.preferMouse?{tx:Math.floor(inp.aimX/TILE),ty:Math.floor(inp.aimY/TILE)}:null);
   if (inp.placeSolid && ['wool','planks','endstone','obsidian'].includes(inp.material) && p.blocks[inp.material]>0) p.activeBlock=inp.material;
   if (inp.placeSolid) tryPlaceStructure(p, 'solid', false, inp.preferMouse?{tx:Math.floor(inp.aimX/TILE),ty:Math.floor(inp.aimY/TILE),material:inp.material}:null);
+  if(inp.item&&['gapple','spd_pot','tnt','pearl'].includes(inp.itemKey)&&p.consumables[inp.itemKey]>0)p.activeItem=inp.itemKey;
   if (inp.item && !p._prevItem) useConsumableSlot(p, inp.aimX, inp.aimY);
   p._prevItem = !!inp.item;
 
@@ -3020,7 +3061,7 @@ function detonateExplosion(wx, wy, isTnt, owner, team) {
   for (const p of Game.players) {
     if (!p.dead && Math.hypot(p.x - wx, (p.y - 15) - wy) < rad) {
       const dir = p.x >= wx ? 1 : -1;
-      if (p.team !== team) dealDamageToPlayer(p, isTnt ? 7.5 : 4.5, owner, dir * 10.0, -7.0, false);
+      if(p.team!==team)dealDamageToPlayer(p,(isTnt?7.5:4.5)*(owner&&!isTnt?(job(owner,'ranger')?1.12:1)*(job(owner,'avenger')&&!Game.bedsAlive[owner.team]?1.15:1):1),owner,dir*10,-7,false);
       else { p.vx += dir * 4.8; p.vy = -6.5; }
     }
   }
@@ -3075,9 +3116,9 @@ function getHuman1Input(p) {
 
   return {
     moveX: mx, jump, sneak, dropThrough,
-    meleeAct, rangedAct, placePlatform, placeSolid, item, material:p.activeBlock,
+    meleeAct,rangedAct,placePlatform,placeSolid,item,material:p.activeBlock,itemKey:p.activeItem,
     smartAim: isMobileHudActive() || !!Keys['KeyF'],
-    preferMouse: !isMobileHudActive() && (mRight || mLeft),
+    preferMouse: !isMobileHudActive() && Game.mode!=='local2p' && (mRight || mLeft),
     aimX: !isMobileHudActive() && Game.mode !== 'local2p' ? Mouse.wx : p.x + p.facing * 160,
     aimY: !isMobileHudActive() && Game.mode !== 'local2p' ? Mouse.wy : p.y - 20
   };
@@ -3107,7 +3148,11 @@ function computeBotInput(p, dt) {
   p.aiTimer -= dt;
   const hard = UIState.aiDiff === 'hard';
   if (isNearOwnBase(p) && Math.random() < 0.09) {
-    if (p.iron >= 14 && p.bootsTier < 1) buyItem(p, 'boots1');
+    if(job(p,'ranger')&&p.iron>=14&&p.rangedId==='none')buyItem(p,'r_boom');
+    else if(job(p,'miner')&&p.iron>=12&&p.toolTier<2)buyItem(p,'tool2');
+    else if(job(p,'demolition')&&p.gold>=4&&p.consumables.tnt<1)buyItem(p,'tnt');
+    else if((job(p,'architect')||job(p,'bridge'))&&p.iron>=2&&p.platforms<28)buyItem(p,'platform');
+    else if (p.iron >= 14 && p.bootsTier < 1) buyItem(p, 'boots1');
     else if (p.gold >= 8 && p.bootsTier < 2) buyItem(p, 'boots2');
     else if (p.iron >= 28 && p.armorTier < 1) buyItem(p, 'armor1');
     else if (p.gold >= 12 && p.armorTier < 2) buyItem(p, 'armor2');
@@ -3127,6 +3172,8 @@ function computeBotInput(p, dt) {
     p.aiTimer = hard ? 1.5 : 2.2;
     if (p.iron < 6 && totalSolidBlocks(p) < 4) p.aiState = 'farm';
     else if (Game.bedsAlive[p.team] && Game.grid[MapLayout.baseY - 2]?.[ownB.bedX] === T_AIR && totalSolidBlocks(p) >= 4) p.aiState = 'wrap';
+    else if(job(p,'defender')&&Game.bedsAlive[p.team]&&totalSolidBlocks(p)>=4&&Math.random()<.6)p.aiState='wrap';
+    else if((job(p,'miner')||job(p,'assassin')||job(p,'demolition'))&&Math.random()<.55)p.aiState='rush';
     else if (Math.random() < 0.36) p.aiState = 'dia';
     else if (Math.random() < 0.45) p.aiState = 'em';
     else p.aiState = 'rush';
@@ -3147,6 +3194,7 @@ function computeBotInput(p, dt) {
   if (isSolidTile(nTx, Math.floor((p.y - 12) / TILE), true)) inp.jump = true;
 
   const foe = Game.players.filter((e) => e.team !== p.team && !e.dead).sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x))[0];
+  if(job(p,'demolition')&&p.aiState==='rush'&&p.consumables.tnt>0&&Math.abs(p.x-enemyB.bedX*TILE)<4*TILE){p.activeItem='tnt';inp.item=true;inp.aimX=enemyB.bedX*TILE;inp.aimY=(MapLayout.baseY-1)*TILE;}
   if (foe && Math.hypot(foe.x - p.x, foe.y - p.y) < 68) { p.facing = foe.x >= p.x ? 1 : -1; inp.meleeAct = true; }
   else if (foe && p.rangedId !== 'none' && Math.abs(foe.x - p.x) < 300 && Math.random() < (hard ? 0.08 : 0.04)) { inp.rangedAct = true; }
   else if (Game.bedsAlive[1 - p.team] && Math.abs(p.x - enemyB.bedX * TILE) < 3.4 * TILE) { p.facing = enemyB.bedX * TILE >= p.x ? 1 : -1; inp.meleeAct = true; }
@@ -3161,14 +3209,14 @@ const RTC_ICE_CFG = {
 };
 
 const Net = {
-  mode:'none',isHost:true,connected:false,pc:null,dc:null,bc:null,peer:null,peerConn:null,remoteInput:null,room:null,
+  mode:'none',isHost:true,connected:false,pc:null,dc:null,bc:null,peer:null,peerConn:null,remoteInput:null,room:null,buyPending:null,buySeq:0,lastInputAt:0,
   reset() {
     if (this.peerConn) { try { this.peerConn.close(); } catch (e) {} this.peerConn = null; }
     if (this.peer) { try { this.peer.destroy(); } catch (e) {} this.peer = null; }
     if (this.dc) { try { this.dc.close(); } catch (e) {} this.dc = null; }
     if (this.pc) { try { this.pc.close(); } catch (e) {} this.pc = null; }
     if (this.bc) { try { this.bc.close(); } catch (e) {} this.bc = null; }
-    this.mode='none';this.isHost=true;this.connected=false;this.remoteInput=null;this.room=null;
+    this.mode='none';this.isHost=true;this.connected=false;this.remoteInput=null;this.room=null;this.buyPending=null;this.lastInputAt=0;
     this.updateStatus('状态：等待创建或加入...');
   },
   updateStatus(txt) { ['rtcStatusText', 'bcStatusText'].forEach((id) => { const el = document.getElementById(id); if (el) el.textContent = txt; }); },
@@ -3191,10 +3239,18 @@ const Net = {
     else if(m.t==='roomChoice'&&this.isHost&&this.room&&!Game.running){this.room.guest=safeChoice(m.choice);this.room.guestReady=!!m.ready;sendRoomState();}
     else if(m.t==='roomLeave'&&this.room&&!Game.running){this.reset();document.getElementById('heroModal').classList.add('hidden');Notifier.toast('left_room','对方已离开准备房间');}
     else if (m.t === 'start' && !this.isHost) { this.connected = true; startClientMatch(m.init); }
-    else if (m.t === 'in' && this.isHost && m.d && typeof m.d==='object') this.remoteInput = m.d;
-    else if (m.t === 'buy' && this.isHost && Game.running && Game.mode==='lan' && !Game.over) {
-      const p=Game.players.find(q=>q.role==='remote');if(p)buyBatch(p,m.id,m.n);
+    else if(m.t==='in'&&this.isHost&&m.d&&typeof m.d==='object'){
+      const d=m.d,p=Game.players.find(q=>q.role==='remote');if(!p)return;
+      this.remoteInput={moveX:Number.isFinite(d.moveX)?Math.max(-1,Math.min(1,d.moveX)):0,aimX:Number.isFinite(d.aimX)?d.aimX:p.x+p.facing*120,aimY:Number.isFinite(d.aimY)?d.aimY:p.y-18,material:d.material,itemKey:d.itemKey};
+      for(const key of ['jump','sneak','dropThrough','meleeAct','rangedAct','placePlatform','placeSolid','item','smartAim','preferMouse'])this.remoteInput[key]=d[key]===true;
+      this.lastInputAt=performance.now();
     }
+    else if (m.t === 'buy' && this.isHost && Game.running && Game.mode==='lan' && !Game.over) {
+      const p=Game.players.find(q=>q.role==='remote'),bought=p?buyBatch(p,m.id,m.n):0;this.send({t:'buyResult',seq:m.seq,bought});
+    }
+    else if(m.t==='buyResult'&&!this.isHost&&this.buyPending&&m.seq===this.buyPending.seq){this.buyPending=null;Notifier.toast('purchase_result',m.bought>0?'购买成功 · '+m.bought+' 组':'购买未完成，请检查余额或距离',400);}
+    else if(m.t==='vault'&&this.isHost&&Game.running&&Game.mode==='lan'&&!Game.over){const p=Game.players.find(q=>q.role==='remote');if(p)vaultTransfer(p,m.dir,m.key);}
+    else if(m.t==='matchLeave'&&Game.mode==='lan'&&Game.running){this.reset();Game.running=false;gotoScreen('hub');Notifier.toast('match_left','对方已退出战斗');}
     else if (m.t === 'build' && this.isHost && Game.running && Game.mode==='lan' && !Game.over && !Game.paused) {
       const p=Game.players.find(q=>q.role==='remote');if(p && ['platform','solid'].includes(m.mode))tryPlaceStructure(p,m.mode,false,{tx:m.tx,ty:m.ty,material:m.material});
     }
@@ -3398,7 +3454,7 @@ function updateWorld(dt) {
   });
 
   for (const p of Game.players) {
-    const inp = p.role === 'human1' ? getHuman1Input(p) : (p.role === 'human2' ? getHuman2Input(p) : (p.role === 'remote' ? (Net.remoteInput || { moveX: 0 }) : computeBotInput(p, dt)));
+    const inp = p.role === 'human1' ? getHuman1Input(p) : (p.role === 'human2' ? getHuman2Input(p) : (p.role === 'remote' ? ((Net.remoteInput&&performance.now()-Net.lastInputAt<500)?Net.remoteInput:{moveX:0}) : computeBotInput(p, dt)));
     stepPlayerPhysics(p, inp, dt);
   }
 
@@ -3655,7 +3711,7 @@ function renderWorld() {
     const mode=MobBtn.platform?'platform':MobBtn.solid?'solid':me.buildMode;
     const precise=TouchBuild.enabled&&TouchBuild.id!==null;
     const cell=getSmartBuildCell(me,mode,!isMobileHudActive(),precise?touchBuildTarget(me):null);
-    if(precise&&!cell){ctx.strokeStyle='#fb7185';ctx.lineWidth=2;ctx.strokeRect(TouchBuild.tx*TILE+2,TouchBuild.ty*TILE+2,TILE-4,TILE-4);}
+    if(precise&&(!cell||(cell.isPlatform?me.platforms<=0:totalSolidBlocks(me)<=0))){ctx.strokeStyle='#fb7185';ctx.lineWidth=2;ctx.strokeRect(TouchBuild.tx*TILE+2,TouchBuild.ty*TILE+2,TILE-4,TILE-4);}
     if (cell && ((cell.isPlatform && me.platforms > 0) || (!cell.isPlatform && totalSolidBlocks(me) > 0))) {
       ctx.strokeStyle='#86efac';ctx.fillStyle='rgba(134,239,172,.25)';ctx.fillRect(cell.tx*TILE+2,cell.ty*TILE+2,TILE-4,cell.isPlatform?9:TILE-4);
       ctx.lineWidth = 2;
@@ -3910,7 +3966,7 @@ function syncHudDom(me) {
   document.getElementById('matchTimer').textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
   document.getElementById('phaseLabel').textContent = `${MAPS[Game.mapId].name} · 产速 ${Game.genTier}级`;
   const a=Game.anomaly,el=document.getElementById('eventAnomaly'),ev=EVENT_DATA[a?.id];el.classList.toggle('hidden',!Game.rules.events||!ev||a.phase==='idle');if(ev&&a.phase!=='idle')el.textContent=(a.phase==='warning'?'即将异变 ':'异变 ')+ev.name+' '+Math.ceil(a.remaining)+'秒 · '+ev.desc;
-  if(Game.shopOpen&&performance.now()-(UIState.lastInspectorSync||0)>200){UIState.lastInspectorSync=performance.now();const it=Object.values(SHOP_DATA).flat().find(x=>x.id===UIState.selectedShopItemId);if(it)updateInspectorStrip(me,it);}
+  if(Game.shopOpen&&performance.now()-(UIState.lastInspectorSync||0)>200){UIState.lastInspectorSync=performance.now();refreshUnifiedArmoryVault();}
 
   const mw = MELEE_WEAPONS[me.meleeId] || MELEE_WEAPONS.wood;
   document.getElementById('ico0').src = PixelAtlas.url(mw.ico);
@@ -3943,7 +3999,7 @@ function startMatch(mode, remoteName, forcedMapId) {
   initWorld(chosenMap);
 
   Game.mode=mode;Game.over=false;Game.paused=false;Game.shopOpen=false;Game.rules=mode==='tutorial'?safeRules(null):safeRules(mode==='lan'&&Net.room?Net.room.rules:Profile.rules);resetAnomaly();Net.remoteInput=null;
-  Game.wealthHintShown = false; Game.elapsed = 0; Game.matchTime = 360; Game.genTier = 1;
+  Game.wealthHintShown=false;Game.elapsed=0;Game.matchTime=360;Game.genTier=1;Game.simAccumulator=0;Game.hitstop=0;Game.shake=0;Game.syncTimer=0;Game.mobileSneakLock=false;
   Game.drops = []; Game.projectiles = []; Game.lightnings = []; Game.tnts = []; Game.particles = []; Game.floatTexts = [];
   Game.spawners = { baseIronTimer: [0, 0], baseGoldTimer: [0, 0], baseRareTimer: [0, 0], diamondTimers: MapLayout.diamondSpawners.map(() => 2.0), emeraldTimers: MapLayout.emeraldSpawners.map(() => 3.0) };
   Game.teamUpgrades = [{ sharp: 0, prot: 0, forge: 0, heal: false }, { sharp: 0, prot: 0, forge: 0, heal: false }];
@@ -4073,12 +4129,8 @@ function mainLoop(ts) {
       if (me) Net.send({ t: 'in', d: getHuman1Input(me) });
       updateParticles(dt);
     } else {
-      if (Net.remoteInput && Net.remoteInput.buyId) {
-        const rem = Game.players.find((p) => p.role === 'remote');
-        if (rem) buyItem(rem, Net.remoteInput.buyId);
-        delete Net.remoteInput.buyId;
-      }
-      updateWorld(dt);
+      Game.simAccumulator=Math.min(.1,(Game.simAccumulator||0)+dt);let steps=0;
+      while(Game.simAccumulator>=1/60&&steps<6){updateWorld(1/60);Game.simAccumulator-=1/60;steps++;}
     }
     renderWorld();
   }
