@@ -2076,6 +2076,7 @@ function getItemDynamicPriceAndTag(me,it){
  v.cost=Math.max(1,v.cost);return v;
 }
 function packSize(me,id){const n=SHOP_PACK[id]||1;return job(me,'architect')&&['platform','wool','planks','endstone','obsidian'].includes(id)?Math.floor(n*1.25):n;}
+function resetShopCache(){document.getElementById('shopGrid').dataset.shopKey='';document.getElementById('vaultBackpackGrid').dataset.vaultKey='';document.getElementById('shopQty').value='1';}
 function shopDisplayName(me,it){if(!SHOP_PACK[it.id])return it.name;return it.name.replace(/\s*×\s*\d+\s*$/,'')+' ×'+packSize(me,it.id);}
 function refreshUnifiedArmoryVault() {
   const me = Game.players.find((p) => p.role === 'human1') || Game.players[0];
@@ -3994,7 +3995,7 @@ function syncHudDom(me) {
 // 11. MATCH STARTUP & EVENT WIRING
 // ============================================================================
 function startMatch(mode, remoteName, forcedMapId) {
-  Sfx.uiStart();
+  resetShopCache();Sfx.uiStart();
   const chosenMap = mode === 'tutorial' ? 'sanctuary' : (forcedMapId || UIState.selectedMap);
   initWorld(chosenMap);
 
@@ -4053,12 +4054,12 @@ function startMatch(mode, remoteName, forcedMapId) {
 }
 
 function startClientMatch(init) {
-  Sfx.uiStart();
+  resetShopCache();Sfx.uiStart();
   initWorld(init.mapId || 'sanctuary');
-  Game.mode='lan';Game.over=false;Game.paused=false;Game.shopOpen=false;Game.matchTime=360;Game.elapsed=0;Game.rules=safeRules(init.rules);resetAnomaly();
+  Game.mode='lan';Game.over=false;Game.paused=false;Game.shopOpen=false;Game.matchTime=360;Game.elapsed=0;Game.rules=safeRules(init.rules);resetAnomaly();Net.buyPending=null;Game.drops=[];Game.projectiles=[];Game.tnts=[];Game.particles=[];Game.floatTexts=[];Game.lightnings=[];Game.teamUpgrades=[{sharp:0,prot:0,forge:0,heal:false},{sharp:0,prot:0,forge:0,heal:false}];Game.stats={kills:[0,0],bedsBroken:[0,0],blocksPlaced:[0,0]};
   document.getElementById('heroModal').classList.add('hidden');
   Game.players=[createPlayer(0,init.hostName||'红方房主',0,'remote'),createPlayer(1,init.clientName||Profile.name,1,'human1')];
-  Game.players.forEach((p,i)=>applyChoice(p,init.choices?.[i]||{name:p.name}));
+  Game.players.forEach((p,i)=>applyChoice(p,init.choices?.[i]||{name:p.name}));Cam.x=Game.players[1].x;Cam.y=Game.players[1].y-30;
   gotoScreen('battle');
   Game.running = true;
   updateMobileVisibility();
