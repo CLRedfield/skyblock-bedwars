@@ -1048,7 +1048,7 @@
             <div class="px-recess" style="padding:12px;font-size:12px;line-height:1.75;color:var(--cream);">
               <strong style="color:var(--gold-txt);font-size:14px;">⚜ 60 秒互动训练营（完整体验新版手感与平台建造）</strong>
               <div>• <strong>稳健移速与疾行靴养成</strong>：初始移速沉稳防滑落，可在铁匠铺锻造三阶疾行战靴逐步提速并解锁二段跳！</div>
-              <div>• <strong>泰拉单向木平台</strong>：开局自带 20 个木平台，从下方跳跃直接穿过登高，双击 S 丝滑下穿！</div>
+              <div>• <strong>泰拉单向木平台</strong>：开局仅有 6 个木平台，阵亡后不再赠送，从下方跳跃直接穿过登高，双击 S 丝滑下穿！</div>
               <div>• <strong>近战与远程双门类直出</strong>：左键近战挥砍、按 F 键（手机独立🏹键）直接瞬发远程武器！</div>
             </div>
             <div style="display:flex;justify-content:flex-end;">
@@ -1168,7 +1168,7 @@
     <button id="slot2" type="button" class="slot-socket" data-slot="2" title="3号单向木平台（右键放置，可跳跃上穿、双击S下穿！）">
       <span class="slot-num">3台</span>
       <img id="ico2" class="px-img" width="28" height="28" alt="">
-      <span id="cnt2" class="slot-qty">20</span>
+      <span id="cnt2" class="slot-qty">6</span>
     </button>
     <button id="slot3" type="button" class="slot-socket" data-slot="3" title="4号实心护床块（按 Q 切换平台/实块，再按 4 切材质）">
       <span class="slot-num">4块</span>
@@ -1526,7 +1526,7 @@ const ARMOR_TIERS = [
   { name: '皮革甲', red: 0.08, pct: 20, color: '#92400e' },
   { name: '锁链甲', red: 0.25, pct: 46, color: '#94a3b8' },
   { name: '精铁铠', red: 0.44, pct: 74, color: '#e2e8f0' },
-  { name: '钻石甲', red: 0.64, pct: 100, color: '#22d3ee' }
+  { name: '钻石甲', red: 0.55, pct: 100, color: '#22d3ee' }
 ];
 
 const PICK_TIERS = [
@@ -1544,9 +1544,10 @@ const MAPS = {
 };
 
 // 6 Dedicated Shop Categories (Melee & Ranged Strictly Separated!)
+const BALANCE={startPlatforms:6,respawnPlatforms:0,platformPack:10,platformPrice:4,respawnSeconds:5,spawnProtection:1.8,regularTime:360,overtime:90};
 const SHOP_DATA = {
   blocks: [
-    { id: 'platform', name: '单向木平台 ×24', ico: 'platform', cost: 2, cur: 'iron', desc: '泰拉瑞亚核心建材！可从下方跳跃直接穿过登高，双击 S 下穿！' },
+    { id: 'platform', name: '单向木平台 ×10', ico: 'platform', cost: BALANCE.platformPrice, cur: 'iron', desc: '泰拉瑞亚核心建材！可从下方跳跃直接穿过登高，双击 S 下穿！' },
     { id: 'wool', name: '染色羊毛 ×16', ico: 'wool_red', cost: 4, cur: 'iron', desc: '实心防线方块，适合快速围床与阻挡箭矢' },
     { id: 'planks', name: '橡木木板 ×12', ico: 'planks', cost: 4, cur: 'gold', desc: '扎实中层护床木板，抗徒手挖掘' },
     { id: 'endstone', name: '末地石砖 ×12', ico: 'endstone', cost: 24, cur: 'iron', desc: '高硬防爆石砖，免疫远程火球轰炸' },
@@ -1575,7 +1576,7 @@ const SHOP_DATA = {
     { id: 'boots3', name: '闪电神靴[永久]', ico: 'boots', cost: 4, cur: 'emerald', desc: '【移速+73% + 二段跳】极速冲刺并永久解锁空中二段跳！' },
     { id: 'armor1', name: '锁链战甲[永久]', ico: 'armor', cost: 28, cur: 'iron', desc: '永久穿戴复活不掉！全伤害减免 25%' },
     { id: 'armor2', name: '精铁重铠[永久]', ico: 'armor', cost: 12, cur: 'gold', desc: '永久穿戴复活不掉！全伤害减免 44%' },
-    { id: 'armor3', name: '钻石神装[永久]', ico: 'armor', cost: 6, cur: 'emerald', desc: '永久穿戴复活不掉！全伤害减免 64%' },
+    { id: 'armor3', name: '钻石神装[永久]', ico: 'armor', cost: 6, cur: 'emerald', desc: '永久穿戴复活不掉！全伤害减免 55%' },
     { id: 'tool1', name: '精铁剪刀[永久]', ico: 'shears', cost: 16, cur: 'iron', desc: '秒拆羊毛与木平台！永久保留' },
     { id: 'tool2', name: '精铁战镐', ico: 'pickaxe', cost: 12, cur: 'iron', desc: '大幅提升挖掘橡木板与末地石速度' },
     { id: 'tool3', name: '钻石神镐', ico: 'pickaxe', cost: 6, cur: 'gold', desc: '唯一能快速挖穿黑曜石护床核心的神器！' }
@@ -1583,15 +1584,15 @@ const SHOP_DATA = {
   items: [
     { id: 'gapple', name: '黄金苹果 ×1', ico: 'gapple', cost: 3, cur: 'gold', desc: '瞬间恢复 8 HP 并获得 4 点黄金护盾' },
     { id: 'spd_pot', name: '迅捷灵药 ×1', ico: 'potion_spd', cost: 2, cur: 'gold', desc: '饮用后 18 秒内移速与攻速爆发提升 +30%！' },
-    { id: 'tnt', name: '自动引燃 TNT', ico: 'tnt', cost: 4, cur: 'gold', desc: '投出 1.6 秒引爆，大威力炸开多层木板与末地石' },
+    { id: 'tnt', name: '自动引燃 TNT', ico: 'tnt', cost: 4, cur: 'gold', desc: '投出 1.6 秒引爆，炸开木板与末地石；床必须手动拆除' },
     { id: 'pearl', name: '末影珍珠 ×1', ico: 'pearl', cost: 4, cur: 'emerald', desc: '落点瞬移！奇袭敌床或虚空绝境自救' },
     { id: 'balloon', name: '救生气球 ×1', ico: 'heart', cost: 5, cur: 'gold', desc: '被动保命：坠入虚空自动充气托回安全高度' }
   ],
   team: [
-    { id: 'up_sharp', name: '锋利附魔觉醒', ico: 'astral', cost: 2, cur: 'diamond', desc: '【可升3级】全队伤+30%/+65%/+100%，武器燃起紫金电弧并暴击！' },
+    { id: 'up_sharp', name: '锋利附魔觉醒', ico: 'astral', cost: 2, cur: 'diamond', desc: '【可升3级】全队伤+20%/+40%/+60%，武器燃起紫金电弧并暴击！' },
     { id: 'up_prot', name: '保护结界觉醒', ico: 'shield', cost: 2, cur: 'diamond', desc: '【可升3级】全队周身张开冰蓝六角护体光盾，大幅减伤抗击退！' },
     { id: 'up_forge', name: '灵魂熔炉觉醒', ico: 'gold', cost: 2, cur: 'diamond', desc: '【可升3级】熔炉燃起青蓝魂火产速翻倍，3级直接产钻与绿宝石！' },
-    { id: 'up_heal', name: '圣光治愈法阵', ico: 'heart', cost: 2, cur: 'diamond', desc: '自家基地展开旋转金色圣光阵，回城每秒狂回 3.2 HP！' }
+    { id: 'up_heal', name: '圣光治愈法阵', ico: 'heart', cost: 2, cur: 'diamond', desc: '自家基地展开旋转金色圣光阵，脱战5秒后在基地每秒恢复 1.5 HP！' }
   ]
 };
 
@@ -1611,7 +1612,7 @@ const CODEX_DATA = {
     { ico: 'thunder_tome', title: '雷霆连锁魔典', body: '电弧球命中后自动在周围多名敌人间弹跳紫色闪电！' }
   ],
   mech: [
-    { ico: 'platform', title: '泰拉单向木平台', body: '开局自带20个！可从下方跳跃直接穿过登顶，双击S丝滑下穿，立体机动零阻碍。' },
+    { ico: 'platform', title: '泰拉单向木平台', body: '开局仅有6个！复活不再赠送，4铁换10个。可从下方跳跃直接穿过登顶，双击S丝滑下穿，立体机动零阻碍。' },
     { ico: 'boots', title: '战靴移速进阶体系', body: '默认慢速稳健绝不滑落深渊；购买轻羽靴→赫尔墨斯靴→闪电神靴逐步提速并解锁二段跳！' },
     { ico: 'diamond', title: '三阶视觉附魔觉醒', body: '升级锋利燃起紫金电弧暴击、升级保护张开冰蓝护体光盾、满级灵魂熔炉直接在基地产钻与绿宝石！' }
   ]
@@ -1702,7 +1703,7 @@ const EVENT_DATA={
  gravity:{name:'失重领域',desc:'重力-45%',duration:24},wind:{name:'空岛风暴',desc:'空中受到统一风向的轻微推力',duration:22},
  fog:{name:'虚空浓雾',desc:'远处敌人姓名与小地图标记隐藏',duration:25},
  cache:{name:'星辉空投',desc:'公共矿岛额外掉落稀有矿产',duration:15},
- pack:{name:'军备竞赛',desc:'存活玩家获得8平台、4羊毛及4弹药',duration:10},
+ pack:{name:'军备竞赛',desc:'存活玩家获得4平台、2羊毛及4弹药',duration:10},
  revive:{name:'极速复苏',desc:'有床玩家复活时间减半',duration:25},
  bed:{name:'床之庇佑',desc:'双方床暂时不可摧毁',duration:15},
  rescue:{name:'虚空救赎',desc:'每名玩家一次临时坠落救援',duration:25}
@@ -1719,8 +1720,8 @@ function resetAnomaly(){Game.anomaly={id:null,phase:'idle',remaining:0,nextAt:ga
 function startAnomaly(id){
  const a=Game.anomaly;a.phase='active';a.remaining=EVENT_DATA[id].duration;a.serial++;a.wind=Math.random()<.5?-1:1;
  if(id==='shield')for(const p of Game.players){if(!p.dead)p.shieldHp=Math.max(p.shieldHp,3);}
- if(id==='pack')for(const p of Game.players){if(!p.dead){p.platforms+=8;p.blocks.wool+=4;p.ammo=Math.min(p.maxAmmo,p.ammo+4);}}
- if(id==='revive')for(const p of Game.players){if(p.dead&&!p.eliminated&&Game.bedsAlive[p.team])p.respawnTimer=Math.min(p.respawnTimer,1.75);}
+ if(id==='pack')for(const p of Game.players){if(!p.dead){p.platforms+=4;p.blocks.wool+=2;p.ammo=Math.min(p.maxAmmo,p.ammo+4);}}
+ if(id==='revive')for(const p of Game.players){if(p.dead&&!p.eliminated&&Game.bedsAlive[p.team])p.respawnTimer=Math.min(p.respawnTimer,BALANCE.respawnSeconds*.5);}
  if(id==='cache'){
    for(const [kind,list] of [['diamond',MapLayout.diamondSpawners],['emerald',MapLayout.emeraldSpawners]])for(const sp of list){for(let i=0;i<2;i++)Game.drops.push({kind,x:sp.x*TILE+(i-.5)*15,y:sp.y*TILE-20,vx:0,vy:-2});}
  }
@@ -2173,7 +2174,7 @@ function refreshUnifiedArmoryVault() {
 }
 
 const SHOP_CURRENCY_NAMES = { iron:'铁锭', gold:'金锭', diamond:'钻石', emerald:'绿宝石' };
-const SHOP_PACK = { platform:24,wool:16,planks:12,endstone:12,obsidian:4,gapple:1,spd_pot:1,tnt:1,pearl:1,balloon:1 };
+const SHOP_PACK = { platform:BALANCE.platformPack,wool:16,planks:12,endstone:12,obsidian:4,gapple:1,spd_pot:1,tnt:1,pearl:1,balloon:1 };
 function purchaseCount(me,it,raw) {
   if (!SHOP_PACK[it.id]) return 1;
   const {cost}=getItemDynamicPriceAndTag(me,it);
@@ -2300,7 +2301,7 @@ const Game = {
   running:false,paused:false,over:false,rules:safeRules(null),anomaly:null,
   mode: 'ai', mapId: 'sanctuary', remotePeerName: '蓝方骑士',
   shopCat: 'blocks', shopOpen: false, mobileUiMode: 'auto', mobileSneakLock: false,
-  hitstop: 0, shake: 0, elapsed: 0, matchTime: 360, genTier: 1, tutStep: 0,
+  overtime:false,overtimeWarn:false,winTeam:null,winReason:'',hitstop:0,shake:0,elapsed:0,matchTime:360, genTier: 1, tutStep: 0,
   grid: [], hpGrid: [], clouds: [], players: [], drops: [], projectiles: [], lightnings: [], tnts: [], particles: [], floatTexts: [],
   spawners: { baseIronTimer: [0, 0], baseGoldTimer: [0, 0], baseRareTimer: [0, 0], diamondTimers: [], emeraldTimers: [] },
   teamUpgrades: [{ sharp: 0, prot: 0, forge: 0, heal: false }, { sharp: 0, prot: 0, forge: 0, heal: false }],
@@ -2395,14 +2396,14 @@ function createPlayer(id, name, team, role) {
     rangedId: 'none', ammo: 0, maxAmmo: 16, ammoRegen: 0, rangedCd: 0,
     bootsTier: 0, armorTier: 0, toolTier: 0,
 
-    platforms: 20, // Every player starts with 20 pass-through Terraria Wood Platforms!
+    platforms:BALANCE.startPlatforms, // limited opening resources; subsequent lives receive no free building materials.
     blocks: { wool: 0, planks: 0, endstone: 0, obsidian: 0 }, activeBlock: 'wool',
     buildMode: 'platform', // 'platform' | 'solid'
     consumables: { gapple: 0, spd_pot: 0, tnt: 0, pearl: 0, balloon: 0 }, activeItem: 'gapple',
     balloonActive: false, selectedSlot: 0,
 
     attackCd: 0, slashAnim: 0, placeCd: 0, useCd: 0, miningTx: -1, miningTy: -1, miningProg: 0,
-    dead: false, eliminated: false, respawnTimer: 0, lastHitBy: -1, lastHitTimer: 0, walkAnim: 0, aiTimer: 0, aiState: 'farm'
+    dead:false,eliminated:false,respawnTimer:0,spawnProtection:0, lastHitBy: -1, lastHitTimer: 0, walkAnim: 0, aiTimer: 0, aiState: 'farm'
   };
 }
 
@@ -2479,7 +2480,7 @@ function buyItem(p, itemId, silentRefresh = false) {
   else if (itemId === 'up_sharp') {
     tu.sharp++;
     Sfx.uiStart();
-    Notifier.critical(`⚡ 锋利附魔觉醒 Lv.${tu.sharp}！全队兵器伤害飙升至 +${tu.sharp === 1 ? 30 : (tu.sharp === 2 ? 65 : 100)}%！`, 3000);
+    Notifier.critical(`⚡ 锋利附魔觉醒 Lv.${tu.sharp}！全队兵器伤害飙升至 +${tu.sharp===1?20:(tu.sharp===2?40:60)}%！`, 3000);
   } else if (itemId === 'up_prot') {
     tu.prot++;
     Sfx.uiStart();
@@ -2491,7 +2492,7 @@ function buyItem(p, itemId, silentRefresh = false) {
   } else if (itemId === 'up_heal') {
     tu.heal = true;
     Sfx.uiStart();
-    Notifier.critical('💖 圣光治愈圣泉已激活！回主岛每秒自动恢复 3.2 HP！', 2800);
+    Notifier.critical('💖 圣光治愈圣泉已激活！回主岛脱战5秒后每秒恢复 1.5 HP！', 2800);
   }
 
   if(job(p,'merchant')&&SHOP_PACK[itemId]){
@@ -2537,7 +2538,7 @@ function withdrawAllFromChest(p) {
 // ============================================================================
 function getSharpnessMult(team) {
   const lv = Game.teamUpgrades[team].sharp;
-  return lv === 0 ? 1.0 : (lv === 1 ? 1.30 : (lv === 2 ? 1.65 : 2.0));
+  return 1+(lv||0)*.2;
 }
 
 function executeMeleeAttack(p, aimX, aimY) {
@@ -2723,7 +2724,7 @@ function tryPlaceStructure(p, modeOverride, preferMouse, target) {
   const mode = modeOverride || p.buildMode;
   if (mode === 'platform') {
     if (p.platforms <= 0) {
-      if (p.role === 'human1') Notifier.toast('no_plat', '木平台已用完！回铁匠铺仅需 2 铁锭即可买 24 个木平台');
+      if (p.role === 'human1') Notifier.toast('no_plat', '木平台已用完！回铁匠铺用 4 铁锭购买 10 个');
       return false;
     }
     const cell = getSmartBuildCell(p, 'platform', preferMouse, target);
@@ -2774,13 +2775,14 @@ function stepPlayerPhysics(p, inp, dt) {
       if (p.respawnTimer <= 0 && Game.bedsAlive[p.team]) {
         const b = p.team === 0 ? MapLayout.red : MapLayout.blue;
         p.dead = false; p.hp = p.maxHp; p.x = b.spawnX * TILE; p.y = (MapLayout.baseY - 2) * TILE; p.vx = 0; p.vy = 0;
-        p.platforms=Math.max(p.platforms,12);p.scoutSaved=false;p.lastDamageAt=Game.elapsed;
+        p.platforms=BALANCE.respawnPlatforms;p.scoutSaved=false;p.lastDamageAt=Game.elapsed;p.spawnProtection=BALANCE.spawnProtection;p.onGround=false;p.dropTimer=0;p._prevJump=false;p._prevItem=false;p.jumpsLeft=0;p.lastHitBy=-1;p.lastHitTimer=0;p.miningProg=0;p.placeCd=0;p.attackCd=0;p.rangedCd=0;p.useCd=0;p.aiState='farm';p.aiTimer=0;
         addFloatText(p.x, p.y - 32, '满血复活', '#34d399');
       } else if (!Game.bedsAlive[p.team]) { p.eliminated = true; checkVictory(); }
     }
     return;
   }
 
+  p.spawnProtection=Math.max(0,(p.spawnProtection||0)-dt);if(inp.meleeAct||inp.rangedAct||inp.placePlatform||inp.placeSolid||inp.item)p.spawnProtection=0;
   p.attackCd = Math.max(0, p.attackCd - dt); p.rangedCd = Math.max(0, p.rangedCd - dt);
   p.slashAnim = Math.max(0, p.slashAnim - dt); p.placeCd = Math.max(0, p.placeCd - dt); p.useCd = Math.max(0, p.useCd - dt);
   p.hurtFlash = Math.max(0, p.hurtFlash - dt); p.dropTimer = Math.max(0, p.dropTimer - dt);
@@ -2796,8 +2798,8 @@ function stepPlayerPhysics(p, inp, dt) {
 
   p.sneaking = !!inp.sneak && p.onGround && p.knockbackLock <= 0;
   const ownB = p.team === 0 ? MapLayout.red : MapLayout.blue;
-  if (Game.teamUpgrades[p.team].heal && Math.abs(p.x - ownB.spawnX * TILE) < 9.5 * TILE && p.hp < p.maxHp) {
-    p.hp = Math.min(p.maxHp, p.hp + 3.2 * dt);
+  if (Game.teamUpgrades[p.team].heal && Math.abs(p.x - ownB.spawnX * TILE) < 9.5 * TILE && p.hp < p.maxHp && Game.elapsed-p.lastDamageAt>=5) {
+    p.hp=Math.min(p.maxHp,p.hp+1.5*dt);
     if (Math.random() < 0.15) spawnParticles(p.x + (Math.random() - 0.5) * 20, p.y - 10, '#4ade80', 1);
   }
 
@@ -2926,11 +2928,11 @@ function stepPlayerPhysics(p, inp, dt) {
 }
 
 function dealDamageToPlayer(victim, rawDmg, attacker, kbX, kbY, isCrit) {
-  if (victim.dead) return;
+  if(victim.dead||victim.spawnProtection>0)return;
   const protLv = Game.teamUpgrades[victim.team].prot;
-  const protBonus = protLv === 0 ? 0 : (protLv === 1 ? 0.16 : (protLv === 2 ? 0.30 : 0.42));
-  const red = Math.min(0.84, ARMOR_TIERS[victim.armorTier].red + protBonus);
-  const kbResist=(1-protLv*.16)*(job(victim,'guard')?.75:1)*(eventIs('knock')?1.25:1);
+  const protBonus=[0,.10,.18,.25][protLv]||0;
+  const red=Math.min(.75,1-(1-ARMOR_TIERS[victim.armorTier].red)*(1-protBonus));
+  const kbResist=(1-protLv*.12)*(job(victim,'guard')?.75:1)*(eventIs('knock')?1.25:1);
   victim.lastDamageAt=Game.elapsed;
 
   let dmg = Math.max(1, rawDmg * (1 - red));
@@ -2947,6 +2949,26 @@ function dealDamageToPlayer(victim, rawDmg, attacker, kbX, kbY, isCrit) {
   if (victim.hp <= 0) killPlayer(victim, 'combat');
 }
 
+const LOOT_NAMES={platform:'木平台',wool:'羊毛',planks:'木板',endstone:'末地石',obsidian:'黑曜石',gapple:'金苹果',spd_pot:'迅捷药',tnt:'TNT',pearl:'末影珍珠',balloon:'气球'};
+function takeDeathLoot(p,reason){
+ const items={platform:p.platforms};
+ for(const k of Object.keys(p.blocks))items[k]=p.blocks[k];
+ for(const k of Object.keys(p.consumables))items[k]=p.consumables[k];
+ const count=Object.values(items).reduce((a,b)=>a+b,0);
+ if(reason==='combat'&&count>0&&p.y<VOID_KILL_Y-24){
+  const nonempty=Object.fromEntries(Object.entries(items).filter(([,v])=>v>0));
+  Game.drops.push({kind:'loot',items:nonempty,count,x:p.x,y:p.y-16,vx:0,vy:-2.8,ttl:35,lock:.45});
+ }
+ p.platforms=0;for(const k of Object.keys(p.blocks))p.blocks[k]=0;
+ for(const k of Object.keys(p.consumables))p.consumables[k]=0;
+ p.rangedId='none';p.ammo=0;p.maxAmmo=16;p.ammoRegen=0;p.shieldHp=0;p.speedBuffTimer=0;p.chillTimer=0;p.comboStep=0;p.comboTimer=0;p.plungeActive=false;p.spawnProtection=0;
+ p.activeItem='gapple';p.activeBlock='wool';p.buildMode='platform';
+ return count;
+}
+function collectLoot(p,d){
+ for(const [k,num] of Object.entries(d.items||{})){if(k==='platform')p.platforms+=num;else if(Object.hasOwn(p.blocks,k))p.blocks[k]+=num;else if(Object.hasOwn(p.consumables,k))p.consumables[k]+=num;}
+ if(p.role==='human1'){Sfx.pickup(true);addFloatText(p.x,p.y-40,'拾取战利品 ×'+d.count,'#f6d69a');}
+}
 function killPlayer(victim, reason) {
   if (victim.dead) return;
   victim.dead = true; victim.balloonActive = false;
@@ -2959,9 +2981,10 @@ function killPlayer(victim, reason) {
     addFeed(`${killer.name} ${reason === 'void' ? '击落了' : '击败了'} ${victim.name}`, killer.team === 0 ? '#f87171' : '#60a5fa');
   } else addFeed(`${victim.name} 坠入虚空`, '#94a3b8');
   victim.iron = 0; victim.gold = 0; victim.diamond = 0; victim.emerald = 0;
-  victim.meleeId = 'wood';
-  if (victim.toolTier > 1) victim.toolTier--;
-  if (Game.bedsAlive[victim.team])victim.respawnTimer=eventIs('revive')?1.75:3.5;
+  const lost=takeDeathLoot(victim,reason);
+  victim.meleeId='wood';if(victim.toolTier>1)victim.toolTier--;
+  if(victim.role==='human1'&&lost)Notifier.toast('death_loss','阵亡失去 '+lost+' 个建材/消耗品'+(reason==='combat'?'，战利品留在战场':'，已坠入虚空'),800);
+  if(Game.bedsAlive[victim.team])victim.respawnTimer=BALANCE.respawnSeconds*(eventIs('revive')?.5:1);
   else {
     victim.eliminated = true;
     if (Game.mode === 'tutorial' && victim.team === 1) advanceTutorial(5);
@@ -2983,16 +3006,17 @@ function findTargetBreakBlock(p, wx, wy) {
     const mtx = Math.floor(wx / TILE), mty = Math.floor(wy / TILE);
     if (Math.hypot((mtx + 0.5) * TILE - p.x, (mty + 0.5) * TILE - (p.y - 15)) <= 4.0 * TILE && isBreakableBy(p, mtx, mty)) {
       const t = Game.grid[mty][mtx];
-      if (t !== T_PLATFORM || Mouse.leftDown) return { tx: mtx, ty: mty, t };
+      if(t!==T_PLATFORM||Math.abs(mty-Math.floor(p.y/TILE))>0||Math.abs((mtx+.5)*TILE-p.x)>TILE)return {tx:mtx,ty:mty,t};
     }
   }
   const cx = Math.floor(p.x / TILE), cy = Math.floor((p.y - 12) / TILE);
   for (const [tx, ty] of [[cx + p.facing, cy], [cx + p.facing, cy + 1], [cx + p.facing, cy - 1], [cx + p.facing * 2, cy]]) {
     if (isBreakableBy(p, tx, ty) && Game.grid[ty][tx] !== T_PLATFORM) return { tx, ty, t: Game.grid[ty][tx] };
   }
+  const tx=cx+p.facing,ty=cy;
+  if(isBreakableBy(p,tx,ty)&&Game.grid[ty][tx]===T_PLATFORM)return {tx,ty,t:T_PLATFORM};
   return null;
 }
-
 function breakBlockAt(tx, ty, breaker) {
   const t = Game.grid[ty]?.[tx];
   if (!t || !BLOCK_META[t]) return;
@@ -3024,7 +3048,8 @@ function mineBlockStep(p, blk, dt) {
   const tl = PICK_TIERS[p.toolTier];
   let spd = 56 * tl.mult;
   if ((t === T_WOOL_RED || t === T_WOOL_BLUE || t === T_PLATFORM) && tl.woolMult) spd = 56 * tl.woolMult;
-  if (t === T_OBSIDIAN) spd = tl.obsMult ? 56 * tl.obsMult : 36;
+  if(t===T_OBSIDIAN&&!tl.obsMult){p.miningProg=0;if(p.role==='human1')Notifier.toast('obs_tool','黑曜石需要钻石镐');return;}
+  if(t===T_OBSIDIAN)spd=56*tl.obsMult;
   p.miningProg+=spd*dt*(job(p,'miner')?1.35:1);
   if (p.miningProg >= (Game.hpGrid[ty]?.[tx]||BLOCK_META[t].hp)) { p.miningProg = 0; breakBlockAt(tx, ty, p); }
 }
@@ -3054,7 +3079,7 @@ function detonateExplosion(wx, wy, isTnt, owner, team) {
     for (let dx = -r; dx <= r; dx++) {
       if(enhanced&&Math.hypot(dx,dy)>3)continue;
       const tx = cx + dx, ty = cy + dy, t = Game.grid[ty]?.[tx];
-      if (!t || !BLOCK_META[t] || BLOCK_META[t].blastImmune || (!isTnt && BLOCK_META[t].blastProof) || ((t === T_BED_RED || t === T_BED_BLUE) && !isTnt)) continue;
+      if (!t || !BLOCK_META[t] || BLOCK_META[t].blastImmune || (!isTnt && BLOCK_META[t].blastProof) || ((t === T_BED_RED || t === T_BED_BLUE) )) continue;
       breakBlockAt(tx, ty, owner);
     }
   }
@@ -3148,11 +3173,12 @@ function computeBotInput(p, dt) {
   }
   p.aiTimer -= dt;
   const hard = UIState.aiDiff === 'hard';
-  if (isNearOwnBase(p) && Math.random() < 0.09) {
-    if(job(p,'ranger')&&p.iron>=14&&p.rangedId==='none')buyItem(p,'r_boom');
+  if(isNearOwnBase(p)&&Math.random()<.09){
+    if(p.platforms<8&&getAvailableCurrency(p,'iron')>=BALANCE.platformPrice)buyItem(p,'platform');
+    else if(job(p,'ranger')&&p.iron>=14&&p.rangedId==='none')buyItem(p,'r_boom');
     else if(job(p,'miner')&&p.iron>=12&&p.toolTier<2)buyItem(p,'tool2');
     else if(job(p,'demolition')&&p.gold>=4&&p.consumables.tnt<1)buyItem(p,'tnt');
-    else if((job(p,'architect')||job(p,'bridge'))&&p.iron>=2&&p.platforms<28)buyItem(p,'platform');
+    else if((job(p,'architect')||job(p,'bridge'))&&p.iron>=BALANCE.platformPrice&&p.platforms<20)buyItem(p,'platform');
     else if (p.iron >= 14 && p.bootsTier < 1) buyItem(p, 'boots1');
     else if (p.gold >= 8 && p.bootsTier < 2) buyItem(p, 'boots2');
     else if (p.iron >= 28 && p.armorTier < 1) buyItem(p, 'armor1');
@@ -3163,7 +3189,7 @@ function computeBotInput(p, dt) {
     else if (p.iron >= 12 && p.meleeId === 'wood') buyItem(p, 'm_rapier');
     else if (p.diamond >= 2) buyItem(p, Math.random() < 0.5 ? 'up_sharp' : 'up_prot');
     else if (p.iron >= 4 && totalSolidBlocks(p) < 12) buyItem(p, 'wool');
-    else if (p.iron >= 2 && p.platforms < 16) buyItem(p, 'platform');
+    else if (p.iron>=BALANCE.platformPrice&&p.platforms<18) buyItem(p, 'platform');
   }
 
   const ownB = p.team === 0 ? MapLayout.red : MapLayout.blue, enemyB = p.team === 0 ? MapLayout.blue : MapLayout.red;
@@ -3171,7 +3197,7 @@ function computeBotInput(p, dt) {
   const centerEm = MapLayout.emeraldSpawners[0] || { x: 53.5 };
   if (p.aiTimer <= 0) {
     p.aiTimer = hard ? 1.5 : 2.2;
-    if (p.iron < 6 && totalSolidBlocks(p) < 4) p.aiState = 'farm';
+    if(p.platforms<6||(p.iron<6&&totalSolidBlocks(p)<4&&isNearOwnBase(p)))p.aiState='farm';
     else if (Game.bedsAlive[p.team] && Game.grid[MapLayout.baseY - 2]?.[ownB.bedX] === T_AIR && totalSolidBlocks(p) >= 4) p.aiState = 'wrap';
     else if(job(p,'defender')&&Game.bedsAlive[p.team]&&totalSolidBlocks(p)>=4&&Math.random()<.6)p.aiState='wrap';
     else if((job(p,'miner')||job(p,'assassin')||job(p,'demolition'))&&Math.random()<.55)p.aiState='rush';
@@ -3190,7 +3216,7 @@ function computeBotInput(p, dt) {
 
   const dir = inp.moveX >= 0 ? 1 : -1, nTx = Math.floor((p.x + dir * 16) / TILE), fTy = Math.floor((p.y + 3) / TILE);
   if (!(isSolidTile(nTx, fTy, false) || isSolidTile(nTx, fTy + 1, false)) && Math.abs(inp.moveX) > 0.2) {
-    if (p.platforms > 0) { inp.sneak = true; inp.placePlatform = true; } else inp.jump = true;
+    if(p.platforms>0){inp.sneak=true;inp.placePlatform=true;}else{inp.sneak=true;inp.moveX=0;p.aiTimer=0;p.aiState='farm';}
   }
   if (isSolidTile(nTx, Math.floor((p.y - 12) / TILE), true)) inp.jump = true;
 
@@ -3418,7 +3444,21 @@ function advanceTutorial(step) {
 function updateWorld(dt) {
   if (Game.paused || Game.over) return;
   if (Game.hitstop > 0) { Game.hitstop -= dt; return; }
-  Game.elapsed += dt; Game.matchTime = Math.max(0, Game.matchTime - dt);updateAnomaly(dt);
+  Game.elapsed+=dt;Game.matchTime=Math.max(0,Game.matchTime-dt);updateAnomaly(dt);
+  if(Game.mode!=='tutorial'){
+    if(!Game.overtime&&Game.matchTime<=30&&!Game.overtimeWarn){Game.overtimeWarn=true;Notifier.critical('30秒后进入决战：双方床消失，不再复活',3500);}
+    if(!Game.overtime&&Game.matchTime<=0){
+      Game.overtime=true;Game.matchTime=BALANCE.overtime;
+      for(let y=0;y<WORLD_H;y++)for(let x=0;x<WORLD_W;x++)if(Game.grid[y][x]===T_BED_RED||Game.grid[y][x]===T_BED_BLUE)Game.grid[y][x]=T_AIR;
+      Game.bedsAlive=[false,false];for(const p of Game.players)if(p.dead)p.eliminated=true;
+      Notifier.critical('决战开始！双方床已消失 · 90秒最终对决',4000);checkVictory();if(Game.over)return;
+    }else if(Game.overtime&&Game.matchTime<=0){
+      const alive=[0,1].map(t=>Game.players.filter(p=>p.team===t&&!p.dead&&!p.eliminated));
+      const scores=alive.map(v=>[v.length,Math.round(v.reduce((n,p)=>n+p.hp,0)*10)]);
+      const diff=scores[0][0]-scores[1][0]||scores[0][1]-scores[1][1];
+      finishMatch(diff===0?null:diff>0?0:1,'决战超时 · 存活人数 / 生命值');return;
+    }
+  }
   const nt = Game.elapsed > 220 ? 3 : (Game.elapsed > 100 ? 2 : 1);
   if (nt > Game.genTier) { Game.genTier = nt; Notifier.critical(`⚡ 全图钻石与绿宝石矿脉已升级至 ${nt === 2 ? 'II' : 'III'} 级产速！`, 2800); }
 
@@ -3537,12 +3577,14 @@ function updateWorld(dt) {
   }
 
   for (let i = Game.drops.length - 1; i >= 0; i--) {
-    const d = Game.drops[i]; d.vy = Math.min(9, d.vy + 0.38); d.x += d.vx; d.y += d.vy; d.vx *= 0.9;
+    const d = Game.drops[i];if(d.kind==='loot'){d.ttl-=dt;d.lock=Math.max(0,d.lock-dt);if(d.ttl<=0){Game.drops.splice(i,1);continue;}} d.vy = Math.min(9, d.vy + 0.38); d.x += d.vx; d.y += d.vy; d.vx *= 0.9;
     const tx = Math.floor(d.x / TILE), ty = Math.floor(d.y / TILE);
     if (isSolidTile(tx, ty, false)) { d.y = ty * TILE; d.vy = 0; }
     if (d.y > VOID_KILL_Y) { Game.drops.splice(i, 1); continue; }
     for (const p of Game.players) {
       if (!p.dead && Math.hypot(p.x - d.x, (p.y - 14) - d.y) < 26) {
+        if(d.kind==='loot'){if(d.lock>0)continue;collectLoot(p,d);Game.drops.splice(i,1);break;}
+        if(!['iron','gold','diamond','emerald'].includes(d.kind))continue;
         p[d.kind]++;
         const rare = d.kind === 'diamond' || d.kind === 'emerald';
         if (p.role === 'human1') { Sfx.pickup(rare); if (rare) addFloatText(p.x, p.y - 34, d.kind === 'diamond' ? '+1 蓝钻石' : '+1 绿宝石', d.kind === 'diamond' ? '#38bdf8' : '#34d399'); }
@@ -3584,19 +3626,19 @@ function checkVictory() {
   if (Game.over) return;
   const rOk = Game.players.some((p) => p.team === 0 && !p.eliminated);
   const bOk = Game.players.some((p) => p.team === 1 && !p.eliminated);
-  if (!rOk || !bOk) finishMatch(rOk ? 0 : 1);
+  if(!rOk||!bOk)finishMatch(!rOk&&!bOk?null:rOk?0:1);
 }
-function finishMatch(winTeam) {
+function finishMatch(winTeam,reason='敌床告破清场完毕') {
   if (Game.over) return;
-  Game.over = true; Sfx.uiStart();
+  Game.over=true;Game.winTeam=winTeam;Game.winReason=reason;Sfx.uiStart();
   const me = Game.players.find((p) => p.role === 'human1') || Game.players[0];
   const iWon = me ? me.team === winTeam : true;
-  const gain = iWon ? 120 : 50;
+  const draw=winTeam===null;const gain=draw?80:iWon?120:50;
   Profile.exp += gain; if (iWon) Profile.wins++; Profile.save();
 
-  document.getElementById('resultRibbon').textContent = iWon ? '⚜ VICTORY · 凯旋而归 ⚜' : '⚜ DEFEAT · 虽败犹荣 ⚜';
-  document.getElementById('winnerBanner').textContent = winTeam === 0 ? '绯红皇家卫队 获胜！' : '苍蓝破晓骑士 获胜！';
-  document.getElementById('winnerSub').textContent = `战场：${MAPS[Game.mapId].name} · 敌床告破清场完毕`;
+  document.getElementById('resultRibbon').textContent = draw?'DRAW · 平局':iWon ? '⚜ VICTORY · 凯旋而归 ⚜' : '⚜ DEFEAT · 虽败犹荣 ⚜';
+  document.getElementById('winnerBanner').textContent = draw?'双方战成平局':winTeam === 0 ? '绯红皇家卫队 获胜！' : '苍蓝破晓骑士 获胜！';
+  document.getElementById('winnerSub').textContent = `战场：${MAPS[Game.mapId].name} · ${reason}`;
   document.getElementById('statsGrid').innerHTML = `
     <div class="px-recess" style="padding:9px;"><div style="font-size:19px;font-weight:900;color:#fca5a5;">${Game.stats.kills[0]} : ${Game.stats.kills[1]}</div><div style="font-size:11px;color:var(--muted-txt);">击杀比</div></div>
     <div class="px-recess" style="padding:9px;"><div style="font-size:19px;font-weight:900;color:var(--gold-txt);">${Game.stats.bedsBroken[0] + Game.stats.bedsBroken[1]}</div><div style="font-size:11px;color:var(--muted-txt);">摧毁床铺</div></div>
@@ -3606,6 +3648,7 @@ function finishMatch(winTeam) {
   document.getElementById('resExpGain').textContent = `+${gain} EXP`;
   document.getElementById('resExpBar').style.width = Math.max(18, Profile.levelPct()) + '%';
   document.getElementById('gameOverOverlay').classList.remove('hidden');
+  if(Game.mode==='lan'&&Net.isHost&&Net.connected)broadcastSnapshot();
 }
 
 // LAN Snapshots
@@ -3622,14 +3665,14 @@ function broadcastSnapshot() {
   Net.send({
     t: 'snap',
     s: {
-      mt:Math.round(Game.matchTime),gt:Game.genTier,beds:Game.bedsAlive,tu:Game.teamUpgrades,over:Game.over,g:encodeGrid(),an:Game.anomaly?{id:Game.anomaly.id,phase:Game.anomaly.phase,remaining:Game.anomaly.remaining,serial:Game.anomaly.serial,wind:Game.anomaly.wind}:null,
+      mt:Math.round(Game.matchTime),ot:Game.overtime,winner:Game.winTeam,reason:Game.winReason,stats:Game.stats,gt:Game.genTier,beds:Game.bedsAlive,tu:Game.teamUpgrades,over:Game.over,g:encodeGrid(),an:Game.anomaly?{id:Game.anomaly.id,phase:Game.anomaly.phase,remaining:Game.anomaly.remaining,serial:Game.anomaly.serial,wind:Game.anomaly.wind}:null,
       pl: Game.players.map((p) => ({
         id:p.id,name:p.name,team:p.team,x:Math.round(p.x),y:Math.round(p.y),f:p.facing,sn:p.sneaking,skin:p.skin,job:p.job,mhp:p.maxHp,og:p.onGround,vy:p.vy,
         hp: +p.hp.toFixed(1), sh: +p.shieldHp.toFixed(1), ml: p.meleeId, rg: p.rangedId, am: p.ammo, bt: p.bootsTier,
         ar: p.armorTier, tl: p.toolTier, pf: p.platforms, ir: p.iron, gd: p.gold, dm: p.diamond, em: p.emerald, ch: p.chest,
-        bk: p.blocks, cs: p.consumables, ba: p.balloonActive, d: p.dead, el: p.eliminated, sl: +p.slashAnim.toFixed(2)
+        bk: p.blocks, cs: p.consumables, ba:p.balloonActive,d:p.dead,el:p.eliminated,rt:p.respawnTimer,sp:p.spawnProtection,sl: +p.slashAnim.toFixed(2)
       })),
-      dr: Game.drops.map((d) => ({ k: d.kind, x: Math.round(d.x), y: Math.round(d.y) })),
+      dr:Game.drops.map(d=>({k:d.kind,x:Math.round(d.x),y:Math.round(d.y),n:d.count||0})),
       pr: Game.projectiles.map((q) => ({ k: q.kind, x: Math.round(q.x), y: Math.round(q.y), vx: +q.vx.toFixed(1), vy: +q.vy.toFixed(1) })),
       tn: Game.tnts.map((t) => ({ x: Math.round(t.x), y: Math.round(t.y), f: +t.fuse.toFixed(1) }))
     }
@@ -3637,7 +3680,7 @@ function broadcastSnapshot() {
 }
 function applySnapshot(s) {
   if (!s) return;
-  Game.matchTime=s.mt;Game.genTier=s.gt;Game.bedsAlive=s.beds;if(s.an)Game.anomaly=s.an;
+  Game.matchTime=s.mt;Game.overtime=!!s.ot;if(s.stats)Game.stats=s.stats;Game.genTier=s.gt;Game.bedsAlive=s.beds;if(s.an)Game.anomaly=s.an;
   if (s.tu) Game.teamUpgrades = s.tu;
   if (s.g) decodeGrid(s.g);
   for (const sp of (s.pl || [])) {
@@ -3647,12 +3690,12 @@ function applySnapshot(s) {
     lp.meleeId = sp.ml; lp.rangedId = sp.rg; lp.ammo = sp.am; lp.bootsTier = sp.bt;
     lp.armorTier = sp.ar; lp.toolTier = sp.tl; lp.platforms = sp.pf;
     lp.iron = sp.ir; lp.gold = sp.gd; lp.diamond = sp.dm; lp.emerald = sp.em;
-    lp.chest = sp.ch; lp.blocks = sp.bk; lp.consumables = sp.cs; lp.balloonActive = sp.ba; lp.dead = sp.d; lp.eliminated = sp.el; lp.slashAnim = sp.sl;
+    lp.chest = sp.ch; lp.blocks = sp.bk; lp.consumables = sp.cs; lp.balloonActive = sp.ba; lp.dead = sp.d; lp.eliminated=sp.el;lp.respawnTimer=sp.rt||0;lp.spawnProtection=sp.sp||0;lp.slashAnim=sp.sl;
   }
-  Game.drops = (s.dr || []).map((d) => ({ kind: d.k, x: d.x, y: d.y }));
+  Game.drops=(s.dr||[]).map(d=>({kind:d.k,x:d.x,y:d.y,count:d.n||0}));
   Game.projectiles = (s.pr || []).map((q) => ({ kind: q.k, x: q.x, y: q.y, vx: q.vx, vy: q.vy }));
   Game.tnts = (s.tn || []).map((t) => ({ x: t.x, y: t.y, fuse: t.f }));
-  if (s.over && !Game.over) checkVictory();
+  if(s.over&&!Game.over){if(Object.hasOwn(s,'winner'))finishMatch(s.winner,s.reason||'战斗结束');else checkVictory();}
   if(Game.shopOpen&&performance.now()-(UIState.lastShopSync||0)>250){UIState.lastShopSync=performance.now();refreshUnifiedArmoryVault();}
 }
 
@@ -3738,7 +3781,10 @@ function renderWorld() {
   }
 
   for (const d of Game.drops) {
-    if (d.kind === 'iron') { ctx.fillStyle = '#e2e8f0'; ctx.fillRect(d.x - 6, d.y - 7, 12, 6); ctx.strokeStyle = '#0c0d12'; ctx.strokeRect(d.x - 6, d.y - 7, 12, 6); }
+    if(d.kind==='loot'){
+      ctx.fillStyle='#151924';ctx.fillRect(d.x-11,d.y-18,22,17);ctx.fillStyle='#9b7245';ctx.fillRect(d.x-9,d.y-15,18,12);ctx.fillStyle='#e4ba72';ctx.fillRect(d.x-9,d.y-15,18,3);ctx.fillRect(d.x-2,d.y-12,4,6);
+      ctx.font='bold 10px monospace';ctx.textAlign='center';ctx.strokeStyle='#151924';ctx.lineWidth=3;ctx.strokeText('×'+(d.count||1),d.x,d.y-22);ctx.fillStyle='#ffe2a1';ctx.fillText('×'+(d.count||1),d.x,d.y-22);
+    } else if (d.kind === 'iron') { ctx.fillStyle = '#e2e8f0'; ctx.fillRect(d.x - 6, d.y - 7, 12, 6); ctx.strokeStyle = '#0c0d12'; ctx.strokeRect(d.x - 6, d.y - 7, 12, 6); }
     else if (d.kind === 'gold') { ctx.fillStyle = '#fbbf24'; ctx.fillRect(d.x - 6, d.y - 7, 12, 6); ctx.strokeStyle = '#0c0d12'; ctx.strokeRect(d.x - 6, d.y - 7, 12, 6); }
     else if (d.kind === 'diamond') { ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.moveTo(d.x, d.y - 14); ctx.lineTo(d.x + 7, d.y - 7); ctx.lineTo(d.x, d.y - 1); ctx.lineTo(d.x - 7, d.y - 7); ctx.closePath(); ctx.fill(); }
     else if (d.kind === 'emerald') { ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.moveTo(d.x, d.y - 15); ctx.lineTo(d.x + 6, d.y - 8); ctx.lineTo(d.x, d.y - 1); ctx.lineTo(d.x - 6, d.y - 8); ctx.closePath(); ctx.fill(); }
@@ -3858,8 +3904,9 @@ function drawPixelBed(ctx, tx, ty, team) {
 }
 
 function drawKnight(ctx, p) {
-  if (p.dead) return;
+  if(p.dead)return;
   ctx.save();
+  if(p.spawnProtection>0){ctx.strokeStyle='#f4df9c';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(p.x,p.y-16,21,0,Math.PI*2);ctx.stroke();}
   const tu = Game.teamUpgrades[p.team];
 
   if (p.balloonActive) {
@@ -3939,7 +3986,7 @@ function renderMinimap() {
 function syncHudDom(me) {
   if (!me) return;
   document.getElementById('hpBarFill').style.width = Math.max(0, Math.min(100, (me.hp / me.maxHp) * 100)) + '%';
-  document.getElementById('hpBarText').textContent = `${Math.ceil(me.hp)}${me.shieldHp > 0 ? '+' + Math.ceil(me.shieldHp) : ''}/${me.maxHp}`;
+  document.getElementById('hpBarText').textContent=me.dead?(me.eliminated?'已淘汰':Math.ceil(me.respawnTimer)+'秒复活'):`${Math.ceil(me.hp)}${me.shieldHp>0?'+'+Math.ceil(me.shieldHp):''}/${me.maxHp}`;
   const arm = ARMOR_TIERS[me.armorTier], bt = BOOTS_TIERS[me.bootsTier];
   document.getElementById('armorBarFill').style.width = arm.pct + '%';
   document.getElementById('armorTierText').textContent = `${arm.name.slice(0, 2)}·${bt.name.slice(0, 2)}`;
@@ -3965,7 +4012,7 @@ function syncHudDom(me) {
   document.getElementById('blueBedBadge').textContent = Game.bedsAlive[1] ? '苍蓝床 ✔' : '苍蓝床 ✖';
   const sec = Math.ceil(Game.matchTime);
   document.getElementById('matchTimer').textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
-  document.getElementById('phaseLabel').textContent = `${MAPS[Game.mapId].name} · 产速 ${Game.genTier}级`;
+  document.getElementById('phaseLabel').textContent=Game.overtime?'决战 · 不可复活':`${MAPS[Game.mapId].name} · 产速 ${Game.genTier}级`;
   const a=Game.anomaly,el=document.getElementById('eventAnomaly'),ev=EVENT_DATA[a?.id];el.classList.toggle('hidden',!Game.rules.events||!ev||a.phase==='idle');if(ev&&a.phase!=='idle')el.textContent=(a.phase==='warning'?'即将异变 ':'异变 ')+ev.name+' '+Math.ceil(a.remaining)+'秒 · '+ev.desc;
   if(Game.shopOpen&&performance.now()-(UIState.lastInspectorSync||0)>200){UIState.lastInspectorSync=performance.now();refreshUnifiedArmoryVault();}
 
@@ -4000,7 +4047,7 @@ function startMatch(mode, remoteName, forcedMapId) {
   initWorld(chosenMap);
 
   Game.mode=mode;Game.over=false;Game.paused=false;Game.shopOpen=false;Game.rules=mode==='tutorial'?safeRules(null):safeRules(mode==='lan'&&Net.room?Net.room.rules:Profile.rules);resetAnomaly();Net.remoteInput=null;
-  Game.wealthHintShown=false;Game.elapsed=0;Game.matchTime=360;Game.genTier=1;Game.simAccumulator=0;Game.hitstop=0;Game.shake=0;Game.syncTimer=0;Game.mobileSneakLock=false;
+  Game.wealthHintShown=false;Game.elapsed=0;Game.matchTime=BALANCE.regularTime;Game.overtime=false;Game.overtimeWarn=false;Game.winTeam=null;Game.winReason='';Game.genTier=1;Game.simAccumulator=0;Game.hitstop=0;Game.shake=0;Game.syncTimer=0;Game.mobileSneakLock=false;
   Game.drops = []; Game.projectiles = []; Game.lightnings = []; Game.tnts = []; Game.particles = []; Game.floatTexts = [];
   Game.spawners = { baseIronTimer: [0, 0], baseGoldTimer: [0, 0], baseRareTimer: [0, 0], diamondTimers: MapLayout.diamondSpawners.map(() => 2.0), emeraldTimers: MapLayout.emeraldSpawners.map(() => 3.0) };
   Game.teamUpgrades = [{ sharp: 0, prot: 0, forge: 0, heal: false }, { sharp: 0, prot: 0, forge: 0, heal: false }];
@@ -4011,7 +4058,7 @@ function startMatch(mode, remoteName, forcedMapId) {
   if (mode === 'tutorial') {
     Game.tutStep = 0;
     const p = createPlayer(0, Profile.name, 0, 'human1');
-    p.iron = 14; p.gold = 6; p.diamond = 1;
+    p.iron=14;p.gold=6;p.diamond=1;p.platforms=16;
     Game.players.push(p);
     Game.drops.push({ kind: 'iron', x: MapLayout.red.furnaceX * TILE, y: (MapLayout.baseY - 1) * TILE, vx: 0, vy: 0 }, { kind: 'diamond', x: MapLayout.diamondSpawners[0].x * TILE, y: (MapLayout.diamondSpawners[0].y - 1) * TILE, vx: 0, vy: 0 });
     const by = MapLayout.baseY - 2;
@@ -4056,7 +4103,7 @@ function startMatch(mode, remoteName, forcedMapId) {
 function startClientMatch(init) {
   resetShopCache();Sfx.uiStart();
   initWorld(init.mapId || 'sanctuary');
-  Game.mode='lan';Game.over=false;Game.paused=false;Game.shopOpen=false;Game.matchTime=360;Game.elapsed=0;Game.rules=safeRules(init.rules);resetAnomaly();Net.buyPending=null;Game.drops=[];Game.projectiles=[];Game.tnts=[];Game.particles=[];Game.floatTexts=[];Game.lightnings=[];Game.teamUpgrades=[{sharp:0,prot:0,forge:0,heal:false},{sharp:0,prot:0,forge:0,heal:false}];Game.stats={kills:[0,0],bedsBroken:[0,0],blocksPlaced:[0,0]};
+  Game.mode='lan';Game.over=false;Game.paused=false;Game.shopOpen=false;Game.matchTime=BALANCE.regularTime;Game.overtime=false;Game.overtimeWarn=false;Game.winTeam=null;Game.winReason='';Game.elapsed=0;Game.rules=safeRules(init.rules);resetAnomaly();Net.buyPending=null;Game.drops=[];Game.projectiles=[];Game.tnts=[];Game.particles=[];Game.floatTexts=[];Game.lightnings=[];Game.teamUpgrades=[{sharp:0,prot:0,forge:0,heal:false},{sharp:0,prot:0,forge:0,heal:false}];Game.stats={kills:[0,0],bedsBroken:[0,0],blocksPlaced:[0,0]};
   document.getElementById('heroModal').classList.add('hidden');
   Game.players=[createPlayer(0,init.hostName||'红方房主',0,'remote'),createPlayer(1,init.clientName||Profile.name,1,'human1')];
   Game.players.forEach((p,i)=>applyChoice(p,init.choices?.[i]||{name:p.name}));Cam.x=Game.players[1].x;Cam.y=Game.players[1].y-30;
