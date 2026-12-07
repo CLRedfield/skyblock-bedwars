@@ -880,6 +880,100 @@
 #shopModal .shop-buy-row{position:sticky;bottom:0;background:#1b202c;padding:4px 0;z-index:2}
 @media(orientation:landscape) and (max-height:540px){.touch-layout #cabinetPaneLeft{overflow:hidden}.touch-layout #shopModal .inspector-banner{overflow:auto}}
 @media(orientation:portrait) and (max-width:600px){.touch-layout #hudBottom{bottom:calc(190px + env(safe-area-inset-bottom))}.touch-layout #tPrecision{bottom:calc(240px + env(safe-area-inset-bottom))}}
+/* V6.1 — Hero archive: native pixel art, compact lobby */
+#lobbyOverlay{padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));gap:12px;background:radial-gradient(ellipse at 28% 10%,#293040 0%,#191e29 48%,#11141d 100%);overflow-y:auto;overscroll-behavior:contain}
+#lobbyOverlay .hub-header{flex-shrink:0;gap:8px;width:100%;max-width:1440px;margin:0 auto;min-width:0}
+#lobbyOverlay .crest-banner-unit{min-width:0;max-width:100%}
+#lobbyOverlay .crest-stats-wing{min-width:0;gap:8px;padding:6px 10px}
+#lobbyOverlay .ruby-exp-lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;text-align:center;line-height:12px}
+.hub-toolbar{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex-wrap:wrap;min-width:0}
+.hub-toolbar .px-btn{min-height:40px}
+#lobbyOverlay .hub-stage{display:grid;grid-template-columns:minmax(230px,clamp(245px,29vw,340px)) minmax(0,1fr);gap:14px;flex:1 0 auto;min-height:0;overflow:visible;padding:0;max-width:1440px;width:100%;margin:0 auto;align-items:start}
+#lobbyOverlay .sanctuary-chamber{display:flex;flex-direction:column;align-self:start;min-width:0;min-height:0;flex:none;overflow:hidden;border:2px solid #080d15;box-shadow:inset 0 0 0 1px #50586a,0 5px 0 #0b0e16,0 14px 28px #080b1450;background:#202632;padding:10px;gap:9px}
+.hero-archive-head{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+.hero-archive-kicker{color:#a9aeb9;font-weight:700;font-size:9px;letter-spacing:1.5px;line-height:1.2}
+.hero-archive-title{font-size:15px;font-weight:900;color:#f6e7cb;line-height:1.4}
+#heroTeamTag{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:10px;font-weight:800;color:#eecbc8;background:#492a32;border:1px solid #98545a;padding:4px 6px}
+#heroTeamTag[data-team="1"]{color:#c6e3ff;background:#233d58;border-color:#527eab}
+#heroTeamTag::before{content:"";width:6px;height:6px;background:currentColor;transform:rotate(45deg);flex-shrink:0}
+.hero-visual{position:relative;isolation:isolate;width:100%;aspect-ratio:144/100;max-height:270px;min-height:0;background:#131924;border:2px solid #080d15;box-shadow:0 0 0 1px #5d5a4c;overflow:hidden}
+#heroStageCanvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;pointer-events:none}
+.hero-visual::after{content:"";position:absolute;inset:2px;border:1px solid #bba46c36;pointer-events:none}
+.hero-visual-index{position:absolute;left:6px;top:6px;color:#d8bb80;font-size:9px;letter-spacing:.8px;background:#111827d9;padding:3px 5px;border:1px solid #4d4d48}
+.hero-visual-label{position:absolute;bottom:6px;right:6px;color:#aeb9ce;font-size:9px;background:#111827d9;padding:3px 5px;border:1px solid #404955}
+.hero-archive-info{display:flex;flex-direction:column;gap:5px;min-width:0}
+.hero-archive-name-row{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;align-items:center;gap:5px}
+.hero-cycle{height:38px;width:36px;padding:0;font-size:16px;box-shadow:inset 0 1px 0 #536077,0 2px 0 #10131b;background:#30394a;border:1px solid #10131b;color:#ead7ab}
+#heroShowcaseName{font-weight:900;font-size:clamp(16px,2vw,23px);text-align:center;line-height:1.2;color:#f7ecd5;overflow-wrap:anywhere}
+.hero-showcase-caption{text-align:center;color:#aeb8c9;font-size:10px;line-height:1.4}
+.hero-archive-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.hero-archive-meta>div{background:#151b26;border:1px solid #3b4351;padding:6px;min-width:0}
+.hero-archive-meta span{display:block;font-size:9px;color:#95a4b9;line-height:1.3;margin-bottom:3px}
+.hero-archive-meta strong{display:block;font-size:12px;color:#f1d8a2;line-height:1.3;overflow-wrap:anywhere}
+#heroArchiveMode{font-size:11px;color:#c4cede;line-height:1.4;text-align:center}
+#btnArchiveCustomize{font-size:12px;min-height:40px;justify-content:center;width:100%;background:#8b642e;box-shadow:inset 0 1px 0 #e8bd73,inset 0 -3px 0 #593e20,0 2px 0 #11141d;color:#fff3d5}
+#lobbyOverlay .sanctuary-footer{background:transparent;border:0;border-top:1px solid #404754;padding:8px 0 0;gap:5px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.hero-team-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+#lobbyOverlay .sanctuary-footer .px-btn{font-size:11px;padding:5px 7px;min-height:36px;white-space:normal}
+#lobbyOverlay #btnTeamRed.active-tab{background:#6f313a;color:#ffe3de;outline:1px solid #bd6870;outline-offset:-2px;box-shadow:inset 0 1px 0 #bd6870,inset 0 -3px 0 #441d26}
+#lobbyOverlay #btnTeamBlue.active-tab{background:#2b526f;color:#ddedff;outline:1px solid #6c99c4;outline-offset:-2px;box-shadow:inset 0 1px 0 #6c99c4,inset 0 -3px 0 #1c314c}
+#lobbyOverlay #btnCycleArmorPreview{background:#343c4b;color:#e7d5ae;box-shadow:inset 0 1px 0 #777466,inset 0 -3px 0 #1d2431}
+#lobbyOverlay .battle-board-wrap{min-width:0;min-height:0;align-self:stretch;overflow:visible;padding:0}
+#lobbyOverlay .board-folder-tabs{overflow-x:auto;overflow-y:hidden;padding:4px 0 0 2px;gap:3px;flex-shrink:0}
+#lobbyOverlay .folder-tab{flex-shrink:0;min-height:36px;font-size:12px;padding:5px 9px}
+#lobbyOverlay .battle-board-body{overflow:visible;min-width:0;min-height:0;justify-content:flex-start;gap:8px;padding:10px}
+#lobbyOverlay #mapBoardSection{min-height:min-content!important}
+#lobbyOverlay .map-plaque-grid{grid-template-rows:repeat(2,minmax(104px,1fr));min-height:0;gap:7px}
+#lobbyOverlay .map-plaque-card{min-height:104px}
+#lobbyOverlay .map-art-viewport{min-height:58px}
+#lobbyOverlay .map-trait-sub{overflow-wrap:anywhere}
+#lobbyOverlay .board-footer-row{flex-shrink:0;gap:6px}
+#lobbyOverlay .stepper-stack{min-width:min(180px,100%)}
+#lobbyOverlay .step-arrow-btn{width:30px;height:30px}
+#lobbyOverlay .play-plaque-btn{min-height:44px;font-size:15px;letter-spacing:.6px;padding:9px 15px}
+@media(min-width:851px) and (min-height:541px){#lobbyOverlay .map-plaque-grid{grid-template-rows:repeat(2,minmax(150px,1fr))}#lobbyOverlay .map-plaque-card{min-height:150px}}
+@media(orientation:landscape) and (max-height:540px){
+ #lobbyOverlay{padding:max(5px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));gap:6px}
+ #lobbyOverlay .hub-header{gap:4px}
+ #lobbyOverlay .portrait-frame{width:38px;height:38px}#lobbyOverlay #portraitCanvas{width:30px;height:30px}
+ #lobbyOverlay .crest-stats-wing{padding:3px 6px;gap:5px}
+ #lobbyOverlay .crest-stats-wing .cur-chip{font-size:10px}#lobbyOverlay .crest-stats-wing .cur-chip img{width:12px;height:12px}
+ #lobbyOverlay .hub-toolbar .px-btn{min-height:36px;font-size:11px;padding:3px 6px}#lobbyOverlay .hub-toolbar .px-sq-btn{width:36px;height:36px;padding:0}
+ #lobbyOverlay .hub-stage{grid-template-columns:minmax(172px,29%) minmax(0,1fr);gap:7px;align-items:start}
+ #lobbyOverlay .sanctuary-chamber{padding:5px;gap:4px}
+ .hero-archive-kicker{display:none}.hero-archive-title{font-size:12px}#heroTeamTag{font-size:9px;padding:2px 4px}
+ .hero-visual{height:clamp(80px,26dvh,116px);aspect-ratio:auto}
+ .hero-visual-index{font-size:8px;top:4px;left:4px}.hero-visual-label,.hero-showcase-caption{display:none}
+ .hero-archive-name-row{grid-template-columns:32px minmax(0,1fr) 32px;gap:3px}.hero-cycle{width:32px;height:32px}
+ #heroShowcaseName{font-size:14px}.hero-archive-info{gap:3px}.hero-archive-meta{gap:3px}.hero-archive-meta>div{padding:3px 4px}.hero-archive-meta strong{font-size:11px}.hero-archive-meta span{font-size:8px;margin:0}
+ #heroArchiveMode{font-size:10px;line-height:1.2}#btnArchiveCustomize{min-height:34px;font-size:11px;padding:3px 5px}
+ #lobbyOverlay .sanctuary-footer{grid-template-columns:1fr;padding:4px 0 0;gap:3px}#lobbyOverlay .sanctuary-footer .px-btn{min-height:32px;font-size:10px;padding:3px 4px}
+ #lobbyOverlay .battle-board-body{padding:5px;gap:5px}#lobbyOverlay .folder-tab{min-height:32px;padding:4px 6px;font-size:10px}
+ #lobbyOverlay .map-plaque-grid{grid-template-rows:repeat(2,minmax(75px,1fr));gap:4px}#lobbyOverlay .map-plaque-card{min-height:75px;padding:2px}#lobbyOverlay .map-art-viewport{min-height:36px}
+ #lobbyOverlay .map-nameplate{font-size:11px;padding:2px 6px}#lobbyOverlay .map-trait-sub{font-size:9px;line-height:1.1}
+ #lobbyOverlay .stepper-bar{padding:2px 5px;font-size:11px}#lobbyOverlay .stepper-stack{min-width:0}#lobbyOverlay .step-arrow-btn{width:29px;height:28px}
+ #lobbyOverlay .play-plaque-btn{min-height:40px;font-size:13px;padding:7px 10px;letter-spacing:0}#lobbyOverlay #panelLan{min-width:0}
+}
+@media(orientation:portrait) and (max-width:850px){
+ #lobbyOverlay{padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));gap:9px}
+ #lobbyOverlay .hub-header{gap:6px}#lobbyOverlay .portrait-frame{width:42px;height:42px}#lobbyOverlay #portraitCanvas{width:34px;height:34px}
+ #lobbyOverlay .crest-stats-wing{padding:5px 7px;gap:6px}#lobbyOverlay .hub-toolbar{justify-content:flex-start}
+ #lobbyOverlay .hub-toolbar .px-btn{min-height:42px}#lobbyOverlay .hub-toolbar .px-sq-btn{width:42px;height:42px}
+ #lobbyOverlay .hub-stage{display:flex;flex-direction:column;gap:9px;flex:1 0 auto;align-items:stretch}
+ #lobbyOverlay .sanctuary-chamber{display:grid;grid-template-columns:minmax(100px,37%) minmax(0,1fr);grid-template-areas:"visual head" "visual info" "footer footer";padding:7px;gap:6px;align-self:stretch}
+ .hero-archive-head{grid-area:head}.hero-archive-kicker{font-size:8px;letter-spacing:.8px}.hero-archive-title{font-size:12px}#heroTeamTag{font-size:9px;padding:2px 4px}
+ .hero-visual{grid-area:visual;height:100%;min-height:120px;max-height:184px;aspect-ratio:auto}
+ .hero-visual-label,.hero-showcase-caption{display:none}.hero-archive-info{grid-area:info;gap:4px}
+ .hero-archive-name-row{grid-template-columns:32px minmax(0,1fr) 32px;gap:3px}.hero-cycle{width:32px;height:38px}#heroShowcaseName{font-size:15px}
+ .hero-archive-meta>div{padding:4px}.hero-archive-meta strong{font-size:11px}#heroArchiveMode{font-size:10px}#btnArchiveCustomize{min-height:40px;font-size:11px;padding:4px 6px}
+ #lobbyOverlay .sanctuary-footer{grid-area:footer;padding:5px 0 0}#lobbyOverlay .sanctuary-footer .px-btn{min-height:40px}
+ #lobbyOverlay .battle-board-wrap{flex:1 0 auto;align-self:stretch}#lobbyOverlay .battle-board-body{padding:7px}
+ #lobbyOverlay .folder-tab{min-height:40px;padding:5px 7px;font-size:11px}
+ #lobbyOverlay .map-plaque-grid{grid-template-rows:repeat(2,minmax(100px,1fr));gap:5px}#lobbyOverlay .map-plaque-card{min-height:100px}
+ #lobbyOverlay .board-footer-row{flex-wrap:wrap}#lobbyOverlay #panelAi .play-plaque-btn,#lobbyOverlay #panelLocal2P .play-plaque-btn{flex:1;min-width:100px}
+ #lobbyOverlay #subLanRtc{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(orientation:portrait) and (max-width:380px){#lobbyOverlay .crest-stats-wing{gap:4px}#lobbyOverlay .crest-stats-wing .cur-chip{font-size:10px}#lobbyOverlay .ruby-exp-bar{width:100px}#lobbyOverlay .sanctuary-chamber{grid-template-columns:minmax(86px,32%) minmax(0,1fr)}.hero-archive-kicker{display:none}.hero-archive-meta strong{font-size:10px}#heroTeamTag{font-size:8px}}
 </style>
 </head>
 <body>
@@ -937,7 +1031,7 @@
         </div>
       </div>
 
-      <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;"><button id="btnHeroHall" class="px-btn px-btn-gold" type="button" title="角色外观、职业与异变">英雄殿堂</button>
+      <div class="hub-toolbar"><button id="btnHeroHall" class="px-btn px-btn-gold" type="button" title="角色外观、职业与异变">英雄殿堂</button>
         <button id="btnLobbyMobilePreview" type="button" class="px-btn px-sq-btn" title="切换手机触控按键预览"><img id="topIcoGear" class="px-img" width="22" height="22" alt="触控"></button>
         <button id="btnOpenCodex" type="button" class="px-btn px-sq-btn" title="武器图鉴与玩法说明"><img id="topIcoBook" class="px-img" width="22" height="22" alt="图鉴"></button>
         <button id="btnQuickLanTab" type="button" class="px-btn px-sq-btn" title="局域网联机"><img id="topIcoLan" class="px-img" width="22" height="22" alt="联机"></button>
@@ -946,17 +1040,38 @@
     </header>
 
     <div class="hub-stage">
-      <!-- Left: Torchlit Forge Sanctuary -->
-      <div class="sanctuary-chamber">
-        <canvas id="heroStageCanvas" width="400" height="300"></canvas>
+      <!-- Left: unified pixel hero archive -->
+      <section class="sanctuary-chamber" aria-label="英雄档案">
+        <div class="hero-archive-head">
+          <div><div class="hero-archive-kicker">HERO ARCHIVE</div><div class="hero-archive-title">英雄档案</div></div>
+          <span id="heroTeamTag" data-team="0">绯红卫队</span>
+        </div>
+        <div class="hero-visual">
+          <canvas id="heroStageCanvas" width="144" height="100" aria-label="当前角色像素预览"></canvas>
+          <span id="heroArchiveIndex" class="hero-visual-index">01 / 12</span>
+          <span class="hero-visual-label">外观预览</span>
+        </div>
+        <div class="hero-archive-info">
+          <div class="hero-archive-name-row">
+            <button id="heroSkinPrev" type="button" class="px-btn hero-cycle" aria-label="上一个外观">‹</button>
+            <div><div id="heroShowcaseName">绯红骑士</div><div class="hero-showcase-caption">外观不影响战力</div></div>
+            <button id="heroSkinNext" type="button" class="px-btn hero-cycle" aria-label="下一个外观">›</button>
+          </div>
+          <div class="hero-archive-meta">
+            <div><span>职业天赋</span><strong id="heroArchiveJob">经典 · 无</strong></div>
+            <div><span>护甲预览</span><strong id="heroArchiveArmor">精铁铠</strong></div>
+          </div>
+          <div id="heroArchiveMode">经典战争 · 异变关闭</div>
+          <button id="btnArchiveCustomize" type="button" class="px-btn">更换外观 / 职业 ▸</button>
+        </div>
         <div class="sanctuary-footer">
-          <div style="display:flex;gap:5px;">
+          <div class="hero-team-switch">
             <button id="btnTeamRed" type="button" class="px-btn active-tab">绯红卫队</button>
             <button id="btnTeamBlue" type="button" class="px-btn">苍蓝骑士</button>
           </div>
-          <button id="btnCycleArmorPreview" type="button" class="px-btn px-btn-gold">锻甲: 精铁重铠</button>
+          <button id="btnCycleArmorPreview" type="button" class="px-btn">切换护甲</button>
         </div>
-      </div>
+      </section>
 
       <!-- Right: Folder Tabs + Map & Mode Board -->
       <div class="battle-board-wrap">
@@ -1873,6 +1988,7 @@ function heroRoomRefresh(){
  classSelect.disabled=!rules.classes;
  document.getElementById('heroP2Class').value=validClass(Profile.p2Job);document.getElementById('heroP2Class').disabled=!rules.classes||online;
  document.getElementById('heroP2Skin').value=validSkin(Profile.p2Skin);document.getElementById('heroP2Skin').disabled=online;
+ syncHeroShowcase();
  const ready=document.getElementById('heroReady'),start=document.getElementById('heroStart');ready.classList.toggle('hidden',!online);
  start.classList.toggle('hidden',online&&!Net.isHost);start.disabled=!!(online&&(!room.hostReady||!room.guestReady));start.textContent=online?'双方准备后开战':'保存设置';
  ready.textContent=online&&(Net.isHost?room.hostReady:room.guestReady)?'取消准备':'准备';
@@ -1884,7 +2000,7 @@ function updateRoomChoice(){
  Profile.save();if(Net.room){
  if(Net.isHost){Net.room.host=myChoice();Net.room.hostReady=false;sendRoomState();}
  else {Net.room.guest=myChoice();Net.room.guestReady=false;Net.send({t:'roomChoice',choice:myChoice(),ready:false});heroRoomRefresh();}
- }else heroRoomRefresh();drawKnightPortraitBust();
+ }else heroRoomRefresh();drawKnightPortraitBust();syncHeroShowcase();
 }
 function setupHeroHall(){
  const grid=document.getElementById('heroSkinGrid');
@@ -1956,7 +2072,8 @@ function syncHubUI() {
   document.getElementById('hubBedsCount').textContent = Profile.beds;
   document.getElementById('btnTeamRed').classList.toggle('active-tab', Profile.team === 0);
   document.getElementById('btnTeamBlue').classList.toggle('active-tab', Profile.team === 1);
-  document.getElementById('btnCycleArmorPreview').textContent = '锻甲: ' + ARMOR_TIERS[Profile.previewArmor].name;
+  document.getElementById('btnCycleArmorPreview').textContent='切换护甲';
+  syncHeroShowcase();
   document.getElementById('lblAiDiff').textContent = UIState.aiDiff === 'normal' ? '室友开黑' : '战神对抗';
   document.getElementById('lblAiScale').textContent = UIState.aiScale === '2v2' ? '2v2 小队 (4人)' : '1v1 决斗 (2人)';
   document.getElementById('lanMapIndicator').textContent = '地图：' + MAPS[UIState.selectedMap].name;
@@ -1991,44 +2108,55 @@ function renderMapPlaqueCards() {
   }
 }
 
-function renderSanctuaryRoom(ts) {
-  if (UIState.screen !== 'hub') return;
-  const c = document.getElementById('heroStageCanvas'); if (!c) return;
-  const g = c.getContext('2d'), W = c.width, H = c.height;
-  g.imageSmoothingEnabled = false;
-  if (ForgeRoomImg.complete && ForgeRoomImg.naturalWidth > 0) g.drawImage(ForgeRoomImg, 0, 0, W, H);
-  else { g.fillStyle = '#241a15'; g.fillRect(0, 0, W, H); }
-
-  const pulse = 0.06 + Math.sin(ts * 0.006) * 0.04;
-  const glow = g.createRadialGradient(W * 0.5, H * 0.45, 10, W * 0.5, H * 0.48, 145);
-  glow.addColorStop(0, `rgba(255, 220, 120, ${pulse})`); glow.addColorStop(1, 'rgba(0,0,0,0)');
-  g.fillStyle = glow; g.fillRect(0, 0, W, H);
-
-  const pxScale = 4, kw = 20 * pxScale, kh = 22 * pxScale;
-  const startX = Math.round(W * 0.5 - kw * 0.5 + 2), startY = Math.round(H * 0.672 - kh);
-  const pal = getArmorPalette(Profile.team, Profile.previewArmor, 2, Profile.skin);
-  g.fillStyle = 'rgba(20, 12, 8, 0.42)'; g.fillRect(startX + 12, startY + kh - 4, kw - 24, 6);
-
-  const previewRows=skinRows(Profile.skin);
-  for (let ry=0;ry<previewRows.length;ry++) {
-    const row=previewRows[ry];
-    for (let rx = 0; rx < row.length; rx++) {
-      const ch = row[rx];
-      if (pal[ch]) { g.fillStyle = pal[ch]; g.fillRect(startX + rx * pxScale, startY + ry * pxScale, pxScale, pxScale); }
-    }
-  }
-  const bladeColors = ['#d97706', '#e2e8f0', '#fbbf24', '#38bdf8'];
-  const bCol = bladeColors[Profile.previewArmor] || '#e2e8f0';
-  const sx = startX + 15 * pxScale, sy = startY + 13 * pxScale;
-  for (let i = 0; i < 11; i++) { g.fillStyle = '#0c0d12'; g.fillRect(sx + i * 3 - 3, sy - i * 4 - 3, 9, 9); }
-  for (let i = 0; i < 11; i++) { g.fillStyle = i < 2 ? '#78350f' : (i === 2 ? '#fde047' : bCol); g.fillRect(sx + i * 3, sy - i * 4, 4, 4); }
-
-  g.fillStyle = '#fde047';
-  for (const sp of UIState.sparks) {
-    sp.y += sp.vy;
-    if (sp.y < H * 0.25) { sp.y = H * 0.66; sp.x = W * 0.78 + Math.random() * 44; }
-    g.fillRect(Math.round(sp.x), Math.round(sp.y), 3, 3);
-  }
+function syncHeroShowcase(){
+ const id=validSkin(Profile.skin),ids=Object.keys(SKIN_DATA),rules=safeRules(Net.room?.rules||Profile.rules),team=Profile.team===1?1:0;
+ document.getElementById('heroShowcaseName').textContent=SKIN_DATA[id].name;
+ document.getElementById('heroArchiveIndex').textContent=String(ids.indexOf(id)+1).padStart(2,'0')+' / '+ids.length;
+ document.getElementById('heroArchiveJob').textContent=rules.classes?CLASS_DATA[validClass(Profile.job)].name:'经典 · 无';
+ document.getElementById('heroArchiveArmor').textContent=(ARMOR_TIERS[Profile.previewArmor]||ARMOR_TIERS[0]).name;
+ document.getElementById('heroArchiveMode').textContent=(rules.classes?'英雄战争':'经典战争')+' · '+(rules.events?'异变开启':'异变关闭');
+ const tag=document.getElementById('heroTeamTag');tag.dataset.team=String(team);tag.textContent=team?'苍蓝骑士':'绯红卫队';
+ UIState.heroRenderKey='';
+}
+function cycleHeroSkin(delta){
+ const ids=Object.keys(SKIN_DATA),cur=ids.indexOf(validSkin(Profile.skin));Profile.skin=ids[(cur+delta+ids.length)%ids.length];updateRoomChoice();Sfx.uiClick();
+}
+// Render everything at the SAME 72×50 logical pixel grid, without a photographic
+// background. The stage and actual character share the game's pixel language.
+function renderSanctuaryRoom(ts){
+ if(UIState.screen!=='hub')return;
+ const c=document.getElementById('heroStageCanvas');if(!c)return;
+ const id=validSkin(Profile.skin),team=Profile.team===1?1:0,tier=Profile.previewArmor||0,frame=Math.floor(ts/170);
+ const key=[id,team,tier,frame].join(':');if(UIState.heroRenderKey===key)return;UIState.heroRenderKey=key;
+ const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.save();g.setTransform(2,0,0,2,0,0);
+ const f=(col,x,y,w,h)=>{g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),w,h)};
+ const dark=team?'#273e65':'#633943',accent=team?'#76a8d6':'#ca7d76',light=team?'#b8d7f3':'#f5ba9c';
+ // Stepped night sky and distant floating islands
+ f('#131924',0,0,72,50);f('#1a2232',0,5,72,38);f('#222c40',0,17,72,22);f('#2c374b',0,27,72,12);
+ for(const [x,y] of [[7,8],[17,13],[24,4],[31,9],[47,6],[58,11],[65,4],[61,20],[9,23],[52,19],[41,3]])f((x+y+frame)%9===0?'#f2d49b':'#687992',x,y,1,1);
+ for(const [x,y,w] of [[2,30,17],[53,26,16],[4,37,10],[60,37,11]]){f('#252b39',x,y,w,2);f('#1a2230',x+2,y+2,w-4,2);f('#151c29',x+4,y+4,w-8,2);f('#3b5360',x+2,y,w-4,1);}
+ // Architectural frame, symmetrical stepped arch and team pennants
+ f('#111824',9,10,5,31);f('#111824',58,10,5,31);
+ f('#303a49',10,10,2,31);f('#303a49',59,10,2,31);f('#48505a',11,10,1,31);f('#48505a',60,10,1,31);
+ for(let y=14;y<39;y+=5){f('#161d29',9,y,5,1);f('#161d29',58,y,5,1);}
+ f('#282f3c',14,7,5,4);f('#282f3c',53,7,5,4);f('#303846',19,4,6,4);f('#303846',47,4,6,4);f('#414957',25,2,22,3);
+ f('#6d6250',25,2,22,1);f('#6d6250',19,4,6,1);f('#6d6250',47,4,6,1);
+ for(const x of [15,51]){f('#151b28',x-1,13,8,16);f(dark,x,14,6,13);f(dark,x+1,27,4,2);f(dark,x+2,29,2,2);f(accent,x,14,1,13);f(accent,x+5,14,1,13);f(light,x+2,19,2,3);f(light,x+1,20,4,1);}
+ // Stepped pedestal with subtle rune and shadow, not a giant illustrated room.
+ f('#101620',0,42,72,8);f('#1e2531',0,42,72,1);f('#1e2531',4,46,64,1);
+ f('#111520',19,41,34,4);f('#3c4550',22,39,28,4);f('#6f7375',23,38,26,2);f('#a08c68',25,38,22,1);
+ f('#51545a',26,42,20,2);f('#272e39',29,44,14,3);f('#6a6253',27,44,2,3);f('#6a6253',43,44,2,3);
+ f(accent,35,43,2,1);f(light,36,44,1,1);f('#161c25',28,38,16,1);
+ // Actual character sprite, rendered on the same pixel grid as the stage.
+ const pal=getArmorPalette(team,tier,2,id),rows=skinRows(id),sx=26,sy=16;
+ for(let y=0;y<rows.length;y++)for(let x=0;x<rows[y].length;x++){const ch=rows[y][x];if(pal[ch])f(pal[ch],sx+x,sy+y,1,1);}
+ // Small angled blade, bounded to the character silhouette; no exaggerated scale.
+ const blade=['#c09351','#b9c4cf','#e5d6a6','#8bd9e9'][tier]||'#c09351';
+ for(let i=0;i<9;i++){f('#11151e',sx+16+i,sy+15-i,3,3);f(i<2?'#8e6247':blade,sx+17+i,sy+16-i,1,1);}
+ f('#d7ae65',sx+17,sy+13,1,4);f('#d7ae65',sx+16,sy+14,4,1);
+ if(frame%5===0)f(light,47,10,1,1);
+ for(let i=0;i<4;i++){const x=22+((i*11+frame*3)%30),y=13+((i*7+50-frame%26)%25);f(i%2?'#6b788b':'#9b896c',x,y,1,1);}
+ g.restore();
 }
 
 // 1:1 Exquisite Blacksmith Display Cabinet + 4x2 Ender Vault Renderer!
@@ -4231,6 +4359,9 @@ window.onload = () => {
   });
   document.getElementById('btnCancelName').addEventListener('click', () => document.getElementById('renameModal').classList.add('hidden'));
 
+  document.getElementById('btnArchiveCustomize').addEventListener('click',openHeroHall);
+  document.getElementById('heroSkinPrev').addEventListener('click',()=>cycleHeroSkin(-1));
+  document.getElementById('heroSkinNext').addEventListener('click',()=>cycleHeroSkin(1));
   document.getElementById('btnTeamRed').addEventListener('click', () => { Profile.team = 0; Profile.save(); syncHubUI(); Sfx.uiClick(); });
   document.getElementById('btnTeamBlue').addEventListener('click', () => { Profile.team = 1; Profile.save(); syncHubUI(); Sfx.uiClick(); });
   document.getElementById('btnCycleArmorPreview').addEventListener('click', () => { Profile.previewArmor = (Profile.previewArmor + 1) % 4; Profile.save(); syncHubUI(); Sfx.uiClick(); });
